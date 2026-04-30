@@ -1,0 +1,93 @@
+<template>
+  <section id="inicio" class="hero-wrapper">
+    <div class="container">
+      <div class="hero-card">
+        <div class="hero-text">
+          <h1 class="arvo hero-title">ZAPP</h1>
+          <p class="hero-desc">
+            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
+            Pellentesque habitant morbi tristique senectus et netus et malesuada
+            fames ac turpis egestas. Vivamus luctus urna sed urna ultricies ac tempor
+            dui sagittis. <a href="#quienes-somos" class="hero-link">Conectate aquí</a> y
+            descubrí todo lo que Zapp tiene para ofrecerte.
+          </p>
+          <a href="#quienes-somos" class="btn-primary hero-cta">Leer más</a>
+        </div>
+        <div class="hero-img-wrap">
+          <img
+            src="https://picsum.photos/seed/smartphone42/300/540"
+            alt="Zapp en tu celular"
+            class="hero-phone"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+</template>
+
+<style scoped>
+.hero-wrapper {
+  padding: 6.5rem 0 3rem;
+  background: #f5f3f0;
+}
+
+.hero-card {
+  background: linear-gradient(257.23deg, #F9EFE5 0.71%, #375B8B 102.19%);
+  border-radius: 30px;
+  padding: 3.5rem 4rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2rem;
+  min-height: 480px;
+  overflow: hidden;
+}
+
+.hero-text {
+  flex: 1;
+  max-width: 520px;
+}
+
+.hero-title {
+  font-size: 5.5rem;
+  font-weight: 700;
+  color: #fff;
+  line-height: 1;
+  margin-bottom: 1.4rem;
+  letter-spacing: 3px;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.18);
+}
+
+.hero-desc {
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.97rem;
+  line-height: 1.8;
+  margin-bottom: 2rem;
+}
+
+.hero-link {
+  color: #F9EFE5;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+.hero-cta {
+  font-size: 1rem;
+  padding: 13px 36px;
+}
+
+.hero-img-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-end;
+  align-self: flex-end;
+}
+
+.hero-phone {
+  height: 420px;
+  width: auto;
+  border-radius: 22px;
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
+  object-fit: cover;
+}
+</style>
