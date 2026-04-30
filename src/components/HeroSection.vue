@@ -13,17 +13,28 @@
           </p>
           <a href="#quienes-somos" class="btn-primary hero-cta">Leer más</a>
         </div>
-        <div class="hero-img-wrap">
-          <img
-            src="https://picsum.photos/seed/smartphone42/300/540"
-            alt="Zapp en tu celular"
-            class="hero-phone"
-          />
-        </div>
+        <figure class="hero-img-wrap">
+          <picture>
+            <source media="(max-width: 375px)" :srcset="HeroMockupMobile">
+            <source media="(max-width: 768px)" :srcset="HeroMockupTablet">
+            <img
+              :src="HeroMockupdDesktop"
+              alt="Zapp en tu celular"
+              class="hero-phone"
+            />
+          </picture>
+        </figure>
       </div>
     </div>
   </section>
 </template>
+
+<script setup>
+import HeroMockupdDesktop from '../assets/imgs/hero/hero-mockup-desktop.png'
+import HeroMockupTablet from '../assets/imgs/hero/hero-mockup-tablet.png'
+import HeroMockupMobile from '../assets/imgs/hero/hero-mockup-mobile.png'
+
+</script>
 
 <style scoped>
 .hero-wrapper {

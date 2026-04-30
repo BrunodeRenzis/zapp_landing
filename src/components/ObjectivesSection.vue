@@ -4,9 +4,17 @@
       <h2 class="section-title text-center">Nuestros objetivos</h2>
       <div class="objectives-grid">
         <div class="objective-card" v-for="(obj, i) in objectives" :key="i">
-          <img :src="obj.img" :alt="obj.title" class="obj-img" />
           <h3 class="obj-title">{{ obj.title }}</h3>
-          <p class="obj-text">{{ obj.text }}</p>
+          <div class="container-img-text">
+            <figure class="container-img">
+              <picture>
+                <source media="(max-width: 768px)" :srcset="obj.imgTablet">
+                <source media="(max-width: 375px)" :srcset="obj.imgMobile">
+                <img :src="obj.imgDesktop" :alt="obj.title" class="obj-img" />
+              </picture>
+            </figure>
+            <p class="obj-text">{{ obj.text }}</p>
+          </div>
         </div>
       </div>
     </div>
@@ -14,20 +22,38 @@
 </template>
 
 <script setup>
+import Objetivo1Mobile from '../assets/imgs/nuestros-objetivos/objetivo1-mobile.png'
+import Objetivo1Tablet from '../assets/imgs/nuestros-objetivos/objetivo1-tablet.png'
+import Objetivo1Desktop from '../assets/imgs/nuestros-objetivos/objetivo1-desktop.png'
+
+import Objetivo2Mobile from '../assets/imgs/nuestros-objetivos/objetivo2-mobile.png'
+import Objetivo2Tablet from '../assets/imgs/nuestros-objetivos/objetivo2-tablet.png'
+import Objetivo2Desktop from '../assets/imgs/nuestros-objetivos/objetivo2-desktop.png'
+
+import Objetivo3Mobile from '../assets/imgs/nuestros-objetivos/objetivo3-mobile.png'
+import Objetivo3Tablet from '../assets/imgs/nuestros-objetivos/objetivo3-tablet.png'
+import Objetivo3Desktop from '../assets/imgs/nuestros-objetivos/objetivo3-desktop.png'
+
 const objectives = [
   {
     title: 'Objetivo 1',
-    img: 'https://picsum.photos/seed/obj11/360/200',
+    imgMobile: Objetivo1Mobile,
+    imgTablet: Objetivo1Tablet,
+    imgDesktop: Objetivo1Desktop,
     text: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas consectetur.'
   },
   {
     title: 'Objetivo 2',
-    img: 'https://picsum.photos/seed/obj22/360/200',
+    imgMobile: Objetivo2Mobile,
+    imgTablet: Objetivo2Tablet,
+    imgDesktop: Objetivo2Desktop,
     text: 'Vivamus luctus urna sed urna ultricies ac tempor dui sagittis. Nam libero tempore cum soluta nobis eligendi optio cumque nihil impedit facilisis.'
   },
   {
     title: 'Objetivo 3',
-    img: 'https://picsum.photos/seed/obj33/360/200',
+    imgMobile: Objetivo3Mobile,
+    imgTablet: Objetivo3Tablet,
+    imgDesktop: Objetivo3Desktop,
     text: 'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio et aliquam dignissim mattis. Sed vel purus ligula facilisis condimentum erat.'
   }
 ]
@@ -63,6 +89,24 @@ const objectives = [
   font-size: 1.1rem;
   font-weight: 700;
   color: #375B8B;
+}
+
+.container-img-text {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: .8rem;
+}
+
+.container-img-text .container-img {
+  width: 100%;
+}
+
+.container-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: fill;
 }
 
 .obj-text {
