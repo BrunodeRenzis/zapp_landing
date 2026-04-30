@@ -8,9 +8,9 @@
           <div class="container-img-text">
             <figure class="container-img">
               <picture>
-                <source media="(max-width: 768px)" :srcset="obj.imgDesktop">
-                <source media="(max-width: 375px)" :srcset="obj.imgTablet">
-                <img :src="obj.imgMobile" :alt="obj.title" class="obj-img" />
+                <source media="(max-width: 768px)" :srcset="obj.imgTablet">
+                <source media="(max-width: 375px)" :srcset="obj.imgMobile">
+                <img :src="obj.imgDesktop" :alt="obj.title" class="obj-img" />
               </picture>
             </figure>
             <p class="obj-text">{{ obj.text }}</p>
