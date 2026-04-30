@@ -1,10 +1,15 @@
+<script setup>
+import ProfessionalsBanner from '../assets/imgs/impulsar-proyecto/banner-profesionales.jpg'
+import UsersBanner from '../assets/imgs/impulsar-proyecto/banner-users.jpg'
+</script>
+
 <template>
   <section id="contacto" class="cta-section">
     <div class="container">
       <h2 class="section-title text-center cta-heading">¡Ayudanos a impulsar el proyecto!</h2>
       <div class="cta-cards">
         <div class="cta-card card-pro">
-          <img src="https://picsum.photos/seed/craftsman99/580/420" alt="Profesionales" class="card-bg" />
+          <img :src="ProfessionalsBanner" alt="Profesionales" class="card-bg" />
           <div class="card-overlay overlay-blue"></div>
           <div class="card-body">
             <h3 class="card-title">Profesionales</h3>
@@ -19,7 +24,7 @@
         </div>
 
         <div class="cta-card card-user">
-          <img src="https://picsum.photos/seed/userhappy11/580/420" alt="Usuarios" class="card-bg" />
+          <img :src="UsersBanner" alt="Usuarios" class="card-bg" />
           <div class="card-overlay overlay-orange"></div>
           <div class="card-body">
             <h3 class="card-title">Usuarios</h3>
