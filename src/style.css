@@ -91,3 +91,13 @@ img {
   color: var(--text-dark);
   margin-bottom: 1.5rem;
 }
+
+@media (max-width: 1024px) {
+  .container { padding: 0 1.5rem; }
+  .section-title { font-size: 1.75rem; }
+}
+
+@media (max-width: 768px) {
+  .container { padding: 0 1.2rem; }
+  .section-title { font-size: 1.45rem; }
+}

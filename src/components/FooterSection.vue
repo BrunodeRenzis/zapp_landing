@@ -83,4 +83,23 @@
   color: #D87D4A;
   border-color: #D87D4A;
 }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .footer-copy {
+    font-size: 0.8rem;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .footer-inner {
+    flex-direction: column;
+    gap: 1.2rem;
+    text-align: center;
+  }
+  .footer-logo {
+    justify-content: center;
+  }
+}
 </style>

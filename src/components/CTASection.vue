@@ -126,4 +126,30 @@
   background: #f0f0f0;
   transform: translateY(-2px);
 }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .cta-card {
+    min-height: 320px;
+  }
+  .card-body {
+    padding: 1.8rem 2rem;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .cta-cards {
+    grid-template-columns: 1fr;
+  }
+  .cta-card {
+    min-height: 300px;
+  }
+  .card-title {
+    font-size: 1.3rem;
+  }
+  .card-text {
+    font-size: 0.85rem;
+  }
+}
 </style>

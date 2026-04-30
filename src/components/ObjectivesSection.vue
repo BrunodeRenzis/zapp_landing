@@ -70,4 +70,29 @@ const objectives = [
   color: #666;
   line-height: 1.7;
 }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .objectives-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 2rem;
+  }
+  .objectives-grid .objective-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .objectives-grid {
+    grid-template-columns: 1fr;
+  }
+  .objectives-grid .objective-card:last-child {
+    grid-column: auto;
+    max-width: 100%;
+    margin: 0;
+  }
+}
 </style>

@@ -138,4 +138,40 @@ const features = [
   font-size: 1.1rem;
   line-height: 1.3;
 }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .feature-row {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+    margin-bottom: 3.5rem;
+  }
+  /* On tablet always show image first, then text */
+  .feature-row.reversed .feat-image { order: 0; }
+  .feature-row.reversed .feat-content { order: 1; }
+
+  .feat-image img {
+    height: 240px;
+  }
+  .features-header {
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2.5rem;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .feature-row {
+    gap: 1.4rem;
+    margin-bottom: 3rem;
+  }
+  .feat-image img {
+    height: 200px;
+    border-radius: 12px;
+  }
+  .feat-title {
+    font-size: 1.15rem;
+  }
+}
 </style>

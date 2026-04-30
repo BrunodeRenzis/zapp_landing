@@ -90,4 +90,53 @@
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.28);
   object-fit: cover;
 }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .hero-card {
+    padding: 2.8rem 2.5rem;
+    min-height: 400px;
+  }
+  .hero-title {
+    font-size: 4rem;
+  }
+  .hero-phone {
+    height: 320px;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .hero-wrapper {
+    padding: 5.5rem 0 2rem;
+  }
+  .hero-card {
+    flex-direction: column;
+    padding: 2.2rem 1.8rem 0;
+    text-align: center;
+    min-height: auto;
+    gap: 0;
+  }
+  .hero-text {
+    max-width: 100%;
+  }
+  .hero-title {
+    font-size: 3.2rem;
+    margin-bottom: 1rem;
+  }
+  .hero-desc {
+    font-size: 0.9rem;
+    margin-bottom: 1.6rem;
+  }
+  .hero-img-wrap {
+    align-self: center;
+    width: 100%;
+    justify-content: center;
+  }
+  .hero-phone {
+    height: 240px;
+    border-radius: 18px 18px 0 0;
+    box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.15);
+  }
+}
 </style>

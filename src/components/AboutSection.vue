@@ -91,4 +91,31 @@ const cards = [
   text-align: center;
   line-height: 1.5;
 }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .about-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .about-cards .about-card:last-child {
+    grid-column: 1 / -1;
+    max-width: 380px;
+    margin: 0 auto;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .about-cards {
+    grid-template-columns: 1fr;
+  }
+  .about-cards .about-card:last-child {
+    grid-column: auto;
+    max-width: 100%;
+    margin: 0;
+  }
+  .about-intro {
+    margin-bottom: 2rem;
+  }
+}
 </style>

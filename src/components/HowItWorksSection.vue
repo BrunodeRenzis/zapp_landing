@@ -79,4 +79,34 @@ const activeTab = ref('profesionales')
   height: 100%;
   border: none;
 }
+
+/* ── Tablet ── */
+@media (max-width: 1024px) {
+  .how-header {
+    gap: 1rem;
+  }
+}
+
+/* ── Mobile ── */
+@media (max-width: 768px) {
+  .how-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.2rem;
+    margin-bottom: 1.8rem;
+  }
+  .how-tabs {
+    width: 100%;
+  }
+  .tab-btn {
+    flex: 1;
+    text-align: center;
+    font-size: 0.85rem;
+    padding: 9px 14px;
+  }
+  .video-wrap {
+    border-radius: 14px;
+    padding-bottom: 56%;
+  }
+}
 </style>
