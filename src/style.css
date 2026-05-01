@@ -154,5 +154,10 @@ img {
 @media screen and (max-width: 375px) {
   main .container-main {
     max-width: 355px;
+    padding: 0;
+  }
+
+  main {
+    margin-top: 100px;    
   }
 }
