@@ -4,7 +4,7 @@ import UsersBanner from '../assets/imgs/impulsar-proyecto/banner-users.jpg'
 </script>
 
 <template>
-  <section id="contacto" class="cta-section">
+  <section id="cta" class="cta-section">
     <div class="container">
       <h2 class="section-title text-center cta-heading">¡Ayudanos a impulsar el proyecto!</h2>
       <div class="cta-cards">

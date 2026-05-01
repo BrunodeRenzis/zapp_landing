@@ -9,7 +9,18 @@
   --titles-clr: #375B8B;
   --text-clr: #353942;
   --action-clr: #D87D4A;
+  --action-hover: #c27141;
   --highlight-clr: #FEBD00;
+}
+
+/* ? contenedor que esta envolviendo el componente navbar, main y el componente footer */
+.app-container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 30px;
 }
 
 html {
@@ -31,6 +42,7 @@ main {
   justify-content: center;
   align-items: center;
   width: 100%;
+  margin-top: 160px; /* crea un espacio para el header al principio del documento para que este no tape al hero */
 }
 
 main .container-main {

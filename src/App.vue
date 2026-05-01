@@ -1,5 +1,5 @@
 <template>
-  <div>
+  <div class="app-container">
     <NavBar />
     <main>
       <div class="container-main">
