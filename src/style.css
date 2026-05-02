@@ -1,16 +1,20 @@
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
+/* TODO Agregar estilos estandar para todos los titulos y textos directamente en este documento */
+
 :root {
-  --bg-clr: #F9EFE5;
-  --titles-clr: #375B8B;
+  --bg-clr: #f9efe5;
+  --titles-clr: #375b8b;
   --text-clr: #353942;
-  --action-clr: #D87D4A;
+  --action-clr: #d87d4a;
   --action-hover: #c27141;
-  --highlight-clr: #FEBD00;
+  --highlight-clr: #febd00;
 }
 
 /* ? contenedor que esta envolviendo el componente navbar, main y el componente footer */
@@ -28,9 +32,17 @@ html {
 }
 
 body {
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   background: var(--bg-clr);
   overflow-x: hidden;
+}
+
+.section-title {
+  color: var(--titles-clr);
+  font-size: 3.5rem;
+  font-family: "Arvo", "Montserrat", sans-serif;
+  font-weight: 400;
+  text-align: center;
 }
 
 p {
@@ -76,7 +88,7 @@ img {
 }
 
 .arvo {
-  font-family: 'Arvo', serif;
+  font-family: "Arvo", serif;
 }
 
 .text-center {
@@ -89,11 +101,13 @@ img {
   border: none;
   padding: 12px 30px;
   border-radius: 30px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.2s ease;
+  transition:
+    background-color 0.25s ease,
+    transform 0.2s ease;
   display: inline-block;
   text-decoration: none;
 }
@@ -109,7 +123,7 @@ img {
   border: 2px solid var(--orange);
   padding: 10px 26px;
   border-radius: 30px;
-  font-family: 'Montserrat', sans-serif;
+  font-family: "Montserrat", sans-serif;
   font-weight: 600;
   font-size: 0.9rem;
   cursor: pointer;
@@ -123,14 +137,6 @@ img {
   color: white;
 }
 
-.section-title {
-  font-family: 'Montserrat', sans-serif;
-  font-weight: 700;
-  font-size: 2rem;
-  color: var(--text-dark);
-  margin-bottom: 1.5rem;
-}
-
 @media screen and (max-width: 1440px) {
   main .container-main {
     max-width: 1380px;
@@ -138,13 +144,22 @@ img {
 }
 
 @media (max-width: 1024px) {
-  .container { padding: 0 1.5rem; }
-  .section-title { font-size: 1.75rem; }
+  .container {
+    padding: 0 1.5rem;
+  }
+
+  .section-title{
+    font-size: 2.5rem;
+  }
 }
 
 @media screen and (max-width: 768px) {
-  .container { padding: 0 1.2rem; }
-  .section-title { font-size: 1.45rem; }
+  .container {
+    padding: 0 1.2rem;
+  }
+  .section-title {
+    font-size: 1.45rem;
+  }
 
   main .container-main {
     max-width: 708px;
@@ -152,12 +167,16 @@ img {
 }
 
 @media screen and (max-width: 375px) {
+  .section-title{
+    font-size: 2rem;
+  }
+
   main .container-main {
     max-width: 355px;
     padding: 0;
   }
 
   main {
-    margin-top: 100px;    
+    margin-top: 100px;
   }
 }
