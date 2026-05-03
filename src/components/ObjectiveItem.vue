@@ -1,6 +1,6 @@
 <template>
   <div class="objective-card">
-    <h3 class="sub-title">{{ title }}</h3>
+    <h2 class="subtitle-item">{{ title }}</h2>
     <div class="container-img-text">
       <figure class="container-img">
         <picture>
