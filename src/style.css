@@ -45,6 +45,15 @@ body {
   text-align: center;
 }
 
+.sub-title {
+  color: var(--titles-clr);
+  font-size: 1.5rem;
+  font-family: "Arvo", "Montserrat", sans-serif;
+  font-weight: 400;
+  text-align: center;
+  text-align: left;
+}
+
 p {
   color: var(--text-clr);
 }
@@ -148,7 +157,7 @@ img {
     padding: 0 1.5rem;
   }
 
-  .section-title{
+  .section-title {
     font-size: 2.5rem;
   }
 }
@@ -164,10 +173,14 @@ img {
   main .container-main {
     max-width: 708px;
   }
+
+  .hero-wrapper .container {
+    padding: 0;
+  }
 }
 
 @media screen and (max-width: 375px) {
-  .section-title{
+  .section-title {
     font-size: 2rem;
   }
 
@@ -178,5 +191,14 @@ img {
 
   main {
     margin-top: 100px;
+  }
+
+  .sub-title {
+    font-size: 1.25rem;
+  }
+
+  .hero-wrapper .container {
+    padding-left: 19px;
+    padding-right: 19px;
   }
 }
