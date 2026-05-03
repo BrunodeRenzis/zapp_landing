@@ -6,6 +6,8 @@
   padding: 0;
 }
 
+/* TODO: Corregir padding en version mobile de los carousels */
+
 :root {
   --bg-clr: #f9efe5;
   --titles-clr: #375b8b;

@@ -24,30 +24,19 @@
           </button>
         </div>
       </div>
-
-      <!-- TODO Agregar componente de funcionalidad -->
+      
       <template v-if="!isMobile">
-        <div
-          v-for="(feat, i) in features[activeTab]"
+        <FeatureItem
+          v-for="item in features[activeTab]"
           :key="i"
-          class="feature-row"
-          :class="{ reversed: i % 2 !== 0 }"
-        >
-          <figure class="feat-image">
-            <img :src="feat.img" :alt="feat.title" />
-          </figure>
-          <div class="feat-content">
-            <h2 class="bigger-subtitle">{{ feat.title }}</h2>
-            <div class="container-content">
-              <p class="feat-desc">{{ feat.desc }}</p>
-              <ul class="feat-list">
-                <li v-for="(item, j) in feat.items" :key="j">{{ item }}</li>
-              </ul>
-            </div>
-          </div>
-        </div>
+          :itemIndex="i"
+          :featImg="item.img"
+          :featTitle="item.title"
+          :featDescription="item.desc"
+          :featItems="item.items"
+          :featDirection="item.direction"
+        />
       </template>
-
       <Swiper
         v-else
         :modules="modules"
@@ -57,86 +46,120 @@
         :centered-slides="true"
         class="features-swiper"
       >
-        <SwiperSlide v-for="(feat, i) in features[activeTab]" :key="i">
-          <div class="feat-card">
-            <figure class="feat-image">
-              <img :src="feat.img" :alt="feat.title" />
-            </figure>
-            <div class="feat-content">
-              <h2 class="bigger-subtitle">{{ feat.title }}</h2>
-              <div class="container-content">
-                <p class="feat-desc">{{ feat.desc }}</p>
-                <ul class="feat-list">
-                  <li v-for="(item, j) in feat.items" :key="j">{{ item }}</li>
-                </ul>
-              </div>
-            </div>
-          </div>
+        <SwiperSlide v-for="(item, i) in features[activeTab]" :key="i">
+          <FeatureItem
+            :itemIndex="i"
+            :featImg="item.img"
+            :featTitle="item.title"
+            :featDescription="item.desc"
+            :featItems="item.items"
+          />
         </SwiperSlide>
       </Swiper>
-
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref, onMounted, onUnmounted } from 'vue'
-import { Swiper, SwiperSlide } from 'swiper/vue'
-import { Pagination } from 'swiper/modules'
-import 'swiper/css'
-import 'swiper/css/pagination'
+import { ref, onMounted, onUnmounted } from "vue";
+import { Swiper, SwiperSlide } from "swiper/vue";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import FeatureItem from "./FeatureItem.vue";
 
-const modules = [Pagination]
+const modules = [Pagination];
 
-const activeTab = ref('usuarios')
+const activeTab = ref("usuarios");
 
-const isMobile = ref(false)
-const checkBreakpoint = () => { isMobile.value = window.innerWidth <= 768 }
-onMounted(() => { checkBreakpoint(); window.addEventListener('resize', checkBreakpoint) })
-onUnmounted(() => window.removeEventListener('resize', checkBreakpoint))
+const isMobile = ref(false);
+const checkBreakpoint = () => {
+  isMobile.value = window.innerWidth <= 768;
+};
+onMounted(() => {
+  checkBreakpoint();
+  window.addEventListener("resize", checkBreakpoint);
+});
+onUnmounted(() => window.removeEventListener("resize", checkBreakpoint));
 
 const features = {
   usuarios: [
     {
-      title: 'Funcionalidad 1',
-      img: 'https://picsum.photos/seed/feat11/560/360',
-      desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus luctus urna sed urna ultricies.',
-      items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor'],
+      title: "Funcionalidad 1",
+      img: "https://picsum.photos/seed/feat11/560/360",
+      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus luctus urna sed urna ultricies.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
     },
     {
-      title: 'Funcionalidad 2',
-      img: 'https://picsum.photos/seed/feat22/560/360',
-      desc: 'Vivamus luctus urna sed urna ultricies ac tempor dui sagittis. Nam libero tempore cum soluta nobis eligendi optio cumque nihil impedit quo minus id quod maxime placeat.',
-      items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor'],
+      title: "Funcionalidad 2",
+      img: "https://picsum.photos/seed/feat22/560/360",
+      desc: "Vivamus luctus urna sed urna ultricies ac tempor dui sagittis. Nam libero tempore cum soluta nobis eligendi optio cumque nihil impedit quo minus id quod maxime placeat.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "left"
     },
     {
-      title: 'Funcionalidad 3',
-      img: 'https://picsum.photos/seed/feat33/560/360',
-      desc: 'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio et aliquam dignissim mattis. Sed vel purus ligula facilisis condimentum erat consectetur adipiscing.',
-      items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor'],
+      title: "Funcionalidad 3",
+      img: "https://picsum.photos/seed/feat33/560/360",
+      desc: "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio et aliquam dignissim mattis. Sed vel purus ligula facilisis condimentum erat consectetur adipiscing.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
     },
   ],
   profesionales: [
     {
-      title: 'Funcionalidad A',
-      img: 'https://picsum.photos/seed/featA/560/360',
-      desc: 'Lorem ipsum dolor sit amet para profesionales. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.',
-      items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor'],
+      title: "Funcionalidad A",
+      img: "https://picsum.photos/seed/featA/560/360",
+      desc: "Lorem ipsum dolor sit amet para profesionales. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
     },
     {
-      title: 'Funcionalidad B',
-      img: 'https://picsum.photos/seed/featB/560/360',
-      desc: 'Vivamus luctus urna sed urna ultricies ac tempor dui sagittis para profesionales. Nam libero tempore cum soluta nobis eligendi optio.',
-      items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor'],
+      title: "Funcionalidad B",
+      img: "https://picsum.photos/seed/featB/560/360",
+      desc: "Vivamus luctus urna sed urna ultricies ac tempor dui sagittis para profesionales. Nam libero tempore cum soluta nobis eligendi optio.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "left"
     },
     {
-      title: 'Funcionalidad C',
-      img: 'https://picsum.photos/seed/featC/560/360',
-      desc: 'Curabitur pretium tincidunt lacus para profesionales. Nulla gravida orci a odio et aliquam dignissim mattis condimentum erat.',
-      items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor'],
+      title: "Funcionalidad C",
+      img: "https://picsum.photos/seed/featC/560/360",
+      desc: "Curabitur pretium tincidunt lacus para profesionales. Nulla gravida orci a odio et aliquam dignissim mattis condimentum erat.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
     },
   ],
-}
+};
 </script>
 
 <style scoped>
@@ -189,75 +212,16 @@ const features = {
   transition: background-color 0.2s ease;
 }
 
-.tab-btn-left  { border-radius: 15px 0 0 15px; }
-.tab-btn-right { border-radius: 0 15px 15px 0; }
+.tab-btn-left {
+  border-radius: 15px 0 0 15px;
+}
+.tab-btn-right {
+  border-radius: 0 15px 15px 0;
+}
 
 .tab-active {
   background-color: var(--highlight-clr) !important;
   color: var(--bg-clr);
-}
-
-/* Feature rows (desktop/tablet) */
-.feature-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
-  align-items: center;
-}
-
-.feature-row.reversed .feat-image { order: 2; }
-.feature-row.reversed .feat-content { order: 1; }
-
-.feat-content {
-  width: 100%;
-  display: flex;
-  justify-content: flex-start;
-  align-items: flex-start;
-  gap: 1.5rem;
-  flex-direction: column;
-}
-
-.feat-image {
-  width: 100%;
-  height: 600px;
-}
-
-.feat-image img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  border-radius: 18px;
-}
-
-.feat-desc {
-  font-size: 1.25rem;
-  color: #666;
-  line-height: 1.75;
-  margin-bottom: 1.3rem;
-}
-
-.feat-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.55rem;
-}
-
-.feat-list li {
-  font-size: 1.25rem;
-  color: #555;
-  padding-left: 1.3rem;
-  position: relative;
-  line-height: 1.5;
-}
-
-.feat-list li::before {
-  content: '•';
-  color: #d87d4a;
-  position: absolute;
-  left: 0;
-  font-size: 1.1rem;
-  line-height: 1.3;
 }
 
 /* Swiper */
@@ -295,34 +259,54 @@ const features = {
 
 /* ── Tablet ── */
 @media screen and (max-width: 1024px) {
-  .feature-row { gap: 1.8rem; }
+  .feature-row {
+    gap: 1.8rem;
+  }
 
-  .feature-row.reversed .feat-image { order: 2; }
-  .feature-row.reversed .feat-content { order: 1; }
+  .feature-row.reversed .feat-image {
+    order: 2;
+  }
+  .feature-row.reversed .feat-content {
+    order: 1;
+  }
 
-  .feat-image { height: 400px; }
-  .feat-image img { height: 400px; }
-  .feat-desc { font-size: 1rem; }
-  .feat-list li { font-size: 1rem; }
-  .feat-content { gap: 1rem; }
+  .feat-image {
+    height: 400px;
+  }
+  .feat-image img {
+    height: 400px;
+  }
+  .feat-desc {
+    font-size: 1rem;
+  }
+  .feat-list li {
+    font-size: 1rem;
+  }
+  .feat-content {
+    gap: 1rem;
+  }
 }
 
 /* ── Mobile ── */
 @media screen and (max-width: 768px) {
-  .btns { justify-content: center; }
+  .btns {
+    justify-content: center;
+  }
 
   .tab-btn-left,
-  .tab-btn-right { padding: 5px 20px; }
+  .tab-btn-right {
+    padding: 5px 20px;
+  }
 
   .feat-card {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 1.2rem;
-}
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
 
-.feat-card .feat-image {
-  height: 100%;
-}
+  .feat-card .feat-image {
+    height: 100%;
+  }
 }
 </style>
