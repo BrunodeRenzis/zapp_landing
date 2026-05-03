@@ -177,6 +177,10 @@ img {
   .hero-wrapper .container {
     padding: 0;
   }
+
+   .sub-title {
+    font-size: 1.25rem;
+  }
 }
 
 @media screen and (max-width: 375px) {
@@ -192,11 +196,7 @@ img {
   main {
     margin-top: 100px;
   }
-
-  .sub-title {
-    font-size: 1.25rem;
-  }
-
+  
   .hero-wrapper .container {
     padding-left: 19px;
     padding-right: 19px;

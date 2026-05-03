@@ -1,64 +1,121 @@
 <template>
   <section id="como-funciona" class="how-section">
+    <h2 class="section-title">¿Cómo funciona?</h2>
     <div class="container">
-      <div class="how-header">
-        <h2 class="section-title">¿Cómo funciona?</h2>
-        <div class="how-tabs">
-          <button
-            class="btn-primary tab-btn"
-            :class="{ 'tab-active': activeTab === 'profesionales' }"
-            @click="activeTab = 'profesionales'"
-          >
-            Profesionales
-          </button>
-          <button
-            class="btn-outline tab-btn"
-            :class="{ 'tab-active': activeTab === 'usuarios' }"
-            @click="activeTab = 'usuarios'"
-          >
-            Usuarios
-          </button>
+      <div class="how-tabs">
+        <div class="btns">
+          <div class="container-btns">
+            <button
+              class="tab-btn-left"
+              :class="{ 'tab-active': activeTab === 'usuarios' }"
+              @click="activeTab = 'usuarios'"
+            >
+              Usuarios
+            </button>
+            <button
+              class="tab-btn-right"
+              :class="{ 'tab-active': activeTab === 'profesionales' }"
+              @click="activeTab = 'profesionales'"
+            >
+              Profesionales
+            </button>
+          </div>
         </div>
-      </div>
-      <div class="video-wrap">
-        <iframe
-          src="https://www.youtube.com/embed/dQw4w9WgXcQ"
-          title="¿Cómo funciona Zapp?"
-          frameborder="0"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
+        <div class="video-wrap">
+          <iframe
+            :src="videos[activeTab]"
+            title="¿Cómo funciona Zapp?"
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+            "
+            allowfullscreen
+          ></iframe>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref } from 'vue'
-const activeTab = ref('profesionales')
+import { ref } from "vue";
+
+const activeTab = ref("usuarios");
+
+const videos = {
+  usuarios: "https://www.youtube.com/embed/NATSpYWERIE?si=c5LZevufDT41-v3z",
+  profesionales:
+    "https://www.youtube.com/embed/3ng1Vbuh1Fg?si=XW_waivqXScN34Qo",
+};
 </script>
 
 <style scoped>
 .how-section {
   padding: 5rem 0;
-  background: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2.188rem;
 }
 
-.how-header {
+.how-section .container {
+  width: 100%;
   display: flex;
+  justify-content: center;
   align-items: center;
-  justify-content: space-between;
-  margin-bottom: 2.5rem;
+  flex-direction: column;
+  gap: 2.188rem;
 }
 
 .how-tabs {
+  width: 100%;
   display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  flex-direction: column;
   gap: 1rem;
 }
 
-.tab-btn {
-  font-size: 0.88rem;
-  padding: 10px 26px;
+.btns {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.container-btns {
+  border-radius: 15px;
+  background-color: var(--action-clr);
+  padding: 5px;
+}
+
+.tab-btn-left,
+.tab-btn-right {
+  font-size: 0.875rem;
+  padding: 10px 20px;
+  background-color: #deac22;
+  color: var(--text-clr);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tab-btn-left {
+  border-radius: 15px 0 0 15px;
+}
+.tab-btn-right {
+  border-radius: 0 15px 15px 0;
+}
+
+.tab-active {
+  background-color: var(--highlight-clr) !important;
+  color: var(--bg-clr);
 }
 
 .video-wrap {
@@ -95,18 +152,31 @@ const activeTab = ref('profesionales')
     gap: 1.2rem;
     margin-bottom: 1.8rem;
   }
+
   .how-tabs {
     width: 100%;
   }
-  .tab-btn {
-    flex: 1;
-    text-align: center;
-    font-size: 0.85rem;
-    padding: 9px 14px;
-  }
+
   .video-wrap {
     border-radius: 14px;
     padding-bottom: 56%;
+  }
+
+  .btns {
+    justify-content: center;
+  }
+
+  .tab-btn-left,
+  .tab-btn-right {
+    padding: 5px 20px;
+  }
+
+  .video-wrap {
+    height: 370px;
+  }
+
+  .video-wrap iframe {
+    height: 100%;
   }
 }
 </style>
