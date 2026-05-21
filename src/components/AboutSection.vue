@@ -1,7 +1,7 @@
 <template>
   <section id="quienes-somos" class="about-section">
     <div class="container">
-      <h2 class="section-title text-center">¿Quiénes somos?</h2>
+      <h2 class="section-title">¿Quiénes somos?</h2>
       <div class="about-intro">
         <p>
           Lorem ipsum dolor sit amet, consectetur adipiscing elit.
@@ -13,41 +13,30 @@
           quo minus id quod maxime placeat facere possimus omnis voluptas assumenda.
         </p>
       </div>
-      <div class="about-cards">
-        <div class="about-card" v-for="(card, i) in cards" :key="i">
-          <img :src="card.img" :alt="card.label" class="about-img" />
-          <p class="about-label">{{ card.label }}</p>
-        </div>
-      </div>
     </div>
   </section>
 </template>
 
-<script setup>
-const cards = [
-  {
-    img: 'https://picsum.photos/seed/workshop88/380/230',
-    label: 'Profesionales que ofrecen sus servicios'
-  },
-  {
-    img: 'https://picsum.photos/seed/mobile77/380/230',
-    label: 'Usuarios que buscan soluciones rápidas'
-  },
-  {
-    img: 'https://picsum.photos/seed/team55/380/230',
-    label: 'Una comunidad que crece junta'
-  },
-]
-</script>
-
 <style scoped>
 .about-section {
-  padding: 5rem 0;
-  background: #fff;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.about-section .container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2rem;
+  padding: 4rem 0;
 }
 
 .about-intro {
-  max-width: 800px;
+  max-width: 780px;
   margin: 0 auto 3rem;
   text-align: center;
   line-height: 1.85;

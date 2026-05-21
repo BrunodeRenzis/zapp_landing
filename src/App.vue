@@ -1,13 +1,15 @@
 <template>
-  <div>
+  <div class="app-container">
     <NavBar />
     <main>
-      <HeroSection />
-      <AboutSection />
-      <ObjectivesSection />
-      <HowItWorksSection />
-      <FeaturesSection />
-      <CTASection />
+      <div class="container-main">
+        <HeroSection />
+        <AboutSection />
+        <ObjectivesSection />
+        <HowItWorksSection />
+        <FeaturesSection />
+        <CTASection />
+      </div>
     </main>
     <FooterSection />
   </div>

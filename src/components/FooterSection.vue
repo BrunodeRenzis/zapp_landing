@@ -2,7 +2,8 @@
   <footer class="site-footer">
     <div class="container footer-inner">
       <a href="#inicio" class="footer-logo">
-        <span class="arvo footer-z">Z</span><span class="arvo footer-app">APP</span>
+        <span class="arvo footer-z">Z</span
+        ><span class="arvo footer-app">APP</span>
       </a>
       <p class="footer-copy">Zapp &copy; 2026, Todos los derechos reservados</p>
       <div class="footer-socials">
@@ -25,8 +26,21 @@
 
 <style scoped>
 .site-footer {
-  background: #375B8B;
+  background: #375b8b;
+  width: 100%;
   padding: 1.8rem 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+
+.site-footer .container {
+  width: 100%;
+  max-width: 1680px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
 
 .footer-inner {
@@ -44,7 +58,7 @@
 .footer-z {
   font-size: 1.7rem;
   font-weight: 700;
-  color: #D87D4A;
+  color: #d87d4a;
   line-height: 1;
 }
 
@@ -76,22 +90,33 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: color 0.2s, border-color 0.2s;
+  transition:
+    color 0.2s,
+    border-color 0.2s;
 }
 
 .footer-socials a:hover {
-  color: #D87D4A;
-  border-color: #D87D4A;
+  color: #d87d4a;
+  border-color: #d87d4a;
 }
 
-/* ── Tablet ── */
+@media screen and (max-width: 1440px) {
+  .site-footer .container {
+    max-width: 1380px;
+    padding: 0 1rem;
+  }
+}
+
 @media (max-width: 1024px) {
   .footer-copy {
     font-size: 0.8rem;
   }
+
+  .site-footer .container {
+    padding: 0 2rem;
+  }
 }
 
-/* ── Mobile ── */
 @media (max-width: 768px) {
   .footer-inner {
     flex-direction: column;
@@ -101,5 +126,8 @@
   .footer-logo {
     justify-content: center;
   }
+}
+
+@media screen and (max-width: 375px) {
 }
 </style>

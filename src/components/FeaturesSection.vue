@@ -3,175 +3,310 @@
     <div class="container">
       <div class="features-header">
         <h2 class="section-title">Funcionalidades clave</h2>
-        <span class="features-badge">Funcionalidades</span>
       </div>
 
-      <div
-        v-for="(feat, i) in features"
-        :key="i"
-        class="feature-row"
-        :class="{ reversed: i % 2 !== 0 }"
-      >
-        <div class="feat-image">
-          <img :src="feat.img" :alt="feat.title" />
-        </div>
-        <div class="feat-content">
-          <h3 class="feat-title">{{ feat.title }}</h3>
-          <p class="feat-desc">{{ feat.desc }}</p>
-          <ul class="feat-list">
-            <li v-for="(item, j) in feat.items" :key="j">{{ item }}</li>
-          </ul>
+      <!-- Tabs -->
+      <div class="btns">
+        <div class="container-btns">
+          <button
+            class="tab-btn-left"
+            :class="{ 'tab-active': activeTab === 'usuarios' }"
+            @click="activeTab = 'usuarios'"
+          >
+            Usuarios
+          </button>
+          <button
+            class="tab-btn-right"
+            :class="{ 'tab-active': activeTab === 'profesionales' }"
+            @click="activeTab = 'profesionales'"
+          >
+            Profesionales
+          </button>
         </div>
       </div>
+      
+      <template v-if="!isMobile">
+        <FeatureItem
+          v-for="item in features[activeTab]"
+          :key="i"
+          :itemIndex="i"
+          :featImg="item.img"
+          :featTitle="item.title"
+          :featDescription="item.desc"
+          :featItems="item.items"
+          :featDirection="item.direction"
+        />
+      </template>
+      <Swiper
+        v-else
+        :modules="modules"
+        :pagination="{ clickable: true }"
+        :slides-per-view="1.15"
+        :space-between="16"
+        :centered-slides="true"
+        class="features-swiper"
+      >
+        <SwiperSlide v-for="(item, i) in features[activeTab]" :key="i">
+          <FeatureItem
+            :itemIndex="i"
+            :featImg="item.img"
+            :featTitle="item.title"
+            :featDescription="item.desc"
+            :featItems="item.items"
+          />
+        </SwiperSlide>
+      </Swiper>
     </div>
   </section>
 </template>
 
 <script setup>
-const features = [
-  {
-    title: 'Funcionalidad 1',
-    img: 'https://picsum.photos/seed/feat11/560/360',
-    desc: 'Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus luctus urna sed urna ultricies.',
-    items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor']
-  },
-  {
-    title: 'Funcionalidad 2',
-    img: 'https://picsum.photos/seed/feat22/560/360',
-    desc: 'Vivamus luctus urna sed urna ultricies ac tempor dui sagittis. Nam libero tempore cum soluta nobis eligendi optio cumque nihil impedit quo minus id quod maxime placeat.',
-    items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor']
-  },
-  {
-    title: 'Funcionalidad 3',
-    img: 'https://picsum.photos/seed/feat33/560/360',
-    desc: 'Curabitur pretium tincidunt lacus. Nulla gravida orci a odio et aliquam dignissim mattis. Sed vel purus ligula facilisis condimentum erat consectetur adipiscing.',
-    items: ['Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor', 'Lorem ipsum dolor']
-  }
-]
+import { ref, onMounted, onUnmounted } from "vue";
+import { Swiper, SwiperSlide } from "swiper/vue";
+import { Pagination } from "swiper/modules";
+import "swiper/css";
+import "swiper/css/pagination";
+import FeatureItem from "./FeatureItem.vue";
+
+const modules = [Pagination];
+
+const activeTab = ref("usuarios");
+
+const isMobile = ref(false);
+const checkBreakpoint = () => {
+  isMobile.value = window.innerWidth <= 768;
+};
+onMounted(() => {
+  checkBreakpoint();
+  window.addEventListener("resize", checkBreakpoint);
+});
+onUnmounted(() => window.removeEventListener("resize", checkBreakpoint));
+
+const features = {
+  usuarios: [
+    {
+      title: "Funcionalidad 1",
+      img: "https://picsum.photos/seed/feat11/560/360",
+      desc: "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas. Vivamus luctus urna sed urna ultricies.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
+    },
+    {
+      title: "Funcionalidad 2",
+      img: "https://picsum.photos/seed/feat22/560/360",
+      desc: "Vivamus luctus urna sed urna ultricies ac tempor dui sagittis. Nam libero tempore cum soluta nobis eligendi optio cumque nihil impedit quo minus id quod maxime placeat.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "left"
+    },
+    {
+      title: "Funcionalidad 3",
+      img: "https://picsum.photos/seed/feat33/560/360",
+      desc: "Curabitur pretium tincidunt lacus. Nulla gravida orci a odio et aliquam dignissim mattis. Sed vel purus ligula facilisis condimentum erat consectetur adipiscing.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
+    },
+  ],
+  profesionales: [
+    {
+      title: "Funcionalidad A",
+      img: "https://picsum.photos/seed/featA/560/360",
+      desc: "Lorem ipsum dolor sit amet para profesionales. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
+    },
+    {
+      title: "Funcionalidad B",
+      img: "https://picsum.photos/seed/featB/560/360",
+      desc: "Vivamus luctus urna sed urna ultricies ac tempor dui sagittis para profesionales. Nam libero tempore cum soluta nobis eligendi optio.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "left"
+    },
+    {
+      title: "Funcionalidad C",
+      img: "https://picsum.photos/seed/featC/560/360",
+      desc: "Curabitur pretium tincidunt lacus para profesionales. Nulla gravida orci a odio et aliquam dignissim mattis condimentum erat.",
+      items: [
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+        "Lorem ipsum dolor",
+      ],
+      direction: "right"
+    },
+  ],
+};
 </script>
 
 <style scoped>
 .features-section {
-  padding: 5rem 0;
-  background: #f5f3f0;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.features-section .container {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  gap: 2.5rem;
 }
 
 .features-header {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 1.5rem;
-  margin-bottom: 3.5rem;
-}
-
-.features-badge {
-  background: #D87D4A;
-  color: white;
-  padding: 5px 18px;
-  border-radius: 20px;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.3px;
-}
-
-.feature-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 3.5rem;
-  align-items: center;
-  margin-bottom: 4.5rem;
-}
-
-.feature-row:last-child {
-  margin-bottom: 0;
-}
-
-.feature-row.reversed .feat-image {
-  order: 2;
-}
-
-.feature-row.reversed .feat-content {
-  order: 1;
-}
-
-.feat-image img {
   width: 100%;
-  height: 310px;
-  object-fit: cover;
-  border-radius: 18px;
-  background: #ddd;
 }
 
-.feat-title {
-  font-size: 1.35rem;
-  font-weight: 700;
-  color: #375B8B;
-  margin-bottom: 1rem;
+/* Tabs */
+.btns {
+  width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
 }
 
-.feat-desc {
-  font-size: 0.92rem;
-  color: #666;
-  line-height: 1.75;
-  margin-bottom: 1.3rem;
+.container-btns {
+  border-radius: 15px;
+  background-color: var(--action-clr);
+  padding: 5px;
 }
 
-.feat-list {
-  list-style: none;
+.tab-btn-left,
+.tab-btn-right {
+  font-size: 0.875rem;
+  padding: 10px 20px;
+  background-color: #deac22;
+  color: var(--text-clr);
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.tab-btn-left {
+  border-radius: 15px 0 0 15px;
+}
+.tab-btn-right {
+  border-radius: 0 15px 15px 0;
+}
+
+.tab-active {
+  background-color: var(--highlight-clr) !important;
+  color: var(--bg-clr);
+}
+
+/* Swiper */
+.features-swiper {
+  width: 100%;
+  padding-bottom: 2.5rem;
+}
+
+.features-swiper :deep(.swiper-pagination-bullet) {
+  background: #c27141;
+  opacity: 1;
+  width: 10px;
+  height: 10px;
+}
+
+.features-swiper :deep(.swiper-pagination-bullet-active) {
+  background: #d87d4a;
+}
+
+.features-swiper :deep(.swiper-slide) {
+  display: flex;
+  justify-content: center;
+}
+
+.feat-card {
+  width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 0.55rem;
+  gap: 1.2rem;
 }
 
-.feat-list li {
-  font-size: 0.9rem;
-  color: #555;
-  padding-left: 1.3rem;
-  position: relative;
-  line-height: 1.5;
-}
-
-.feat-list li::before {
-  content: '•';
-  color: #D87D4A;
-  position: absolute;
-  left: 0;
-  font-size: 1.1rem;
-  line-height: 1.3;
+.feat-card .feat-image {
+  height: 220px;
 }
 
 /* ── Tablet ── */
-@media (max-width: 1024px) {
+@media screen and (max-width: 1024px) {
   .feature-row {
-    grid-template-columns: 1fr;
     gap: 1.8rem;
-    margin-bottom: 3.5rem;
   }
-  /* On tablet always show image first, then text */
-  .feature-row.reversed .feat-image { order: 0; }
-  .feature-row.reversed .feat-content { order: 1; }
 
-  .feat-image img {
-    height: 240px;
+  .feature-row.reversed .feat-image {
+    order: 2;
   }
-  .features-header {
-    flex-wrap: wrap;
+  .feature-row.reversed .feat-content {
+    order: 1;
+  }
+
+  .feat-image {
+    height: 400px;
+  }
+  .feat-image img {
+    height: 400px;
+  }
+  .feat-desc {
+    font-size: 1rem;
+  }
+  .feat-list li {
+    font-size: 1rem;
+  }
+  .feat-content {
     gap: 1rem;
-    margin-bottom: 2.5rem;
   }
 }
 
 /* ── Mobile ── */
-@media (max-width: 768px) {
-  .feature-row {
-    gap: 1.4rem;
-    margin-bottom: 3rem;
+@media screen and (max-width: 768px) {
+  .btns {
+    justify-content: center;
   }
-  .feat-image img {
-    height: 200px;
-    border-radius: 12px;
+
+  .tab-btn-left,
+  .tab-btn-right {
+    padding: 5px 20px;
   }
-  .feat-title {
-    font-size: 1.15rem;
+
+  .feat-card {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+  }
+
+  .feat-card .feat-image {
+    height: 100%;
   }
 }
 </style>
