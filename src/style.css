@@ -1,3 +1,7 @@
+/* ============================================================
+   Zapp landing · estilos globales y design tokens
+   ============================================================ */
+
 *,
 *::before,
 *::after {
@@ -6,25 +10,34 @@
   padding: 0;
 }
 
-/* TODO: Corregir padding en version mobile de los carousels */
-
 :root {
-  --bg-clr: #f9efe5;
-  --titles-clr: #375b8b;
-  --text-clr: #353942;
-  --action-clr: #d87d4a;
-  --action-hover: #c27141;
-  --highlight-clr: #febd00;
-}
+  /* ---- Marca (paleta provista) ---- */
+  --navy: #3a5c8c;          /* azul marino header / acentos */
+  --navy-deep: #2c3a4d;     /* títulos y azul oscuro footer */
+  --footer-bg: #2c3a4d;
+  --orange: #c97c4c;        /* botón "Publicar un trabajo" */
+  --orange-hover: #b56c3f;
+  --yellow: #e0e02d;        /* borde de las cards */
 
-/* ? contenedor que esta envolviendo el componente navbar, main y el componente footer */
-.app-container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 30px;
+  /* badge "MARKETPLACE DE OFICIOS" */
+  --badge-bg: rgba(247, 138, 28, 0.4);   /* #f78a1c @ 40% */
+  --badge-text: rgba(239, 34, 29, 0.5);  /* #ef221d @ 50% */
+
+  /* ---- Neutros / soporte ---- */
+  --bg: #ffffff;
+  --cream: #fbf7f0;
+  --heading: #2c3a4d;
+  --text: #5b6675;
+  --muted: #8a93a3;
+  --border: #e8eaf0;
+
+  /* ---- Tipografía ---- */
+  --font-title: "Arvo", serif;
+  --font-text: "Montserrat", sans-serif;
+
+  /* ---- Layout ---- */
+  --maxw: 1200px;
+  --header-h: 78px;
 }
 
 html {
@@ -32,70 +45,16 @@ html {
 }
 
 body {
-  font-family: "Montserrat", sans-serif;
-  background: var(--bg-clr);
+  font-family: var(--font-text);
+  color: var(--text);
+  background: var(--bg);
+  line-height: 1.6;
   overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
 }
 
-.section-title {
-  color: var(--titles-clr);
-  font-size: 3.5rem;
-  font-family: "Arvo", "Montserrat", sans-serif;
-  font-weight: 400;
-  text-align: center;
-}
-
-.bigger-subtitle {
-  font-size: 2.25rem;
-  font-family: "Arvo", "Montserrat", sans-serif;
-  font-weight: 400;
-  color: var(--titles-clr);
-}
-
-.subtitle-item {
-  color: var(--titles-clr);
-  font-size: 1.5rem;
-  font-family: "Arvo", "Montserrat", sans-serif;
-  font-weight: 400;
-  text-align: center;
-  text-align: left;
-}
-
-p {
-  color: var(--text-clr);
-}
-
-main {
-  display: flex;
-  justify-content: center;
-  align-items: center;
+.app {
   width: 100%;
-  margin-top: 160px; /* crea un espacio para el header al principio del documento para que este no tape al hero */
-}
-
-main .container-main {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  width: 100%;
-  max-width: 1680px; /* mlimitacion de ancho en 1920px */
-  padding: 0 1rem;
-}
-
-section {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-section .container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
 }
 
 img {
@@ -103,113 +62,123 @@ img {
   display: block;
 }
 
-.arvo {
-  font-family: "Arvo", serif;
+a {
+  text-decoration: none;
+  color: inherit;
 }
 
-.text-center {
+ul {
+  list-style: none;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-title);
+  color: var(--heading);
+  line-height: 1.15;
+  font-weight: 700;
+}
+
+/* ---- Contenedor centrado ---- */
+.container {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- Bloque de sección ---- */
+.section {
+  width: 100%;
+  padding: 88px 0;
+  scroll-margin-top: calc(var(--header-h) + 16px);
+}
+
+/* ---- Encabezados de sección ---- */
+.eyebrow {
+  display: block;
   text-align: center;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  color: var(--orange);
+  margin-bottom: 0.85rem;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.6rem;
+  color: var(--heading);
+}
+
+.section-subtitle {
+  text-align: center;
+  max-width: 640px;
+  margin: 1rem auto 0;
+  color: var(--text);
+  font-size: 1.05rem;
+}
+
+/* ---- Botones ---- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  font-family: var(--font-text);
+  font-weight: 600;
+  font-size: 0.95rem;
+  border: none;
+  border-radius: 12px;
+  padding: 0.85rem 1.6rem;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
+  white-space: nowrap;
 }
 
 .btn-primary {
   background-color: var(--orange);
-  color: white;
-  border: none;
-  padding: 12px 30px;
-  border-radius: 30px;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition:
-    background-color 0.25s ease,
-    transform 0.2s ease;
-  display: inline-block;
-  text-decoration: none;
+  color: #fff;
 }
 
 .btn-primary:hover {
-  background-color: #bf6636;
+  background-color: var(--orange-hover);
   transform: translateY(-2px);
 }
 
-.btn-outline {
-  background-color: transparent;
-  color: var(--orange);
-  border: 2px solid var(--orange);
-  padding: 10px 26px;
-  border-radius: 30px;
-  font-family: "Montserrat", sans-serif;
-  font-weight: 600;
-  font-size: 0.9rem;
-  cursor: pointer;
-  transition: all 0.25s ease;
-  display: inline-block;
-  text-decoration: none;
+.btn-light {
+  background-color: var(--cream);
+  color: var(--navy-deep);
 }
 
-.btn-outline:hover {
-  background-color: var(--orange);
-  color: white;
+.btn-light:hover {
+  background-color: #fff;
+  transform: translateY(-2px);
 }
 
-@media screen and (max-width: 1440px) {
-  main .container-main {
-    max-width: 1380px;
-  }
-}
-
+/* ============================================================
+   Responsive: escalado de tipografía de secciones
+   ============================================================ */
 @media (max-width: 1024px) {
-  .container {
-    padding: 0 1.5rem;
+  .section {
+    padding: 72px 0;
   }
-
-  .bigger-subtitle {
-    font-size: 1.5rem;
-  }
-
   .section-title {
-    font-size: 2.5rem;
+    font-size: 2.1rem;
   }
 }
 
-@media screen and (max-width: 768px) {
+@media (max-width: 640px) {
+  .section {
+    padding: 56px 0;
+  }
   .container {
-    padding: 0 1.2rem;
+    padding: 0 18px;
   }
   .section-title {
-    font-size: 1.45rem;
+    font-size: 1.7rem;
   }
-
-  main .container-main {
-    max-width: 708px;
-  }
-
-  .hero-wrapper .container {
-    padding: 0;
-  }
-
-  .subtitle-item {
-    font-size: 1.25rem;
-  }
-}
-
-@media screen and (max-width: 375px) {
-  .section-title {
-    font-size: 2rem;
-  }
-
-  main .container-main {
-    max-width: 355px;
-    padding: 0;
-  }
-
-  main {
-    margin-top: 100px;
-  }
-
-  .hero-wrapper .container {
-    padding-left: 19px;
-    padding-right: 19px;
+  .section-subtitle {
+    font-size: 0.98rem;
   }
 }

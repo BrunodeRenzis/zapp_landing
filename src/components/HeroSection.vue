@@ -1,234 +1,296 @@
 <template>
-  <section id="inicio" class="hero-wrapper">
-    <div class="container">
-      <div class="hero-card">
-        <div class="hero-text">
+  <section id="inicio" class="hero">
+    <div class="container hero-inner">
+      <!-- Columna texto -->
+      <div class="hero-text">
+        <span class="badge-marketplace">Marketplace de oficios</span>
 
-          <h1 class="arvo hero-title">
-        <svg width="70" height="70" viewBox="0 0 741 762" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M145.673 107.326L108.85 147.197C98.3008 158.62 80.7723 160.09 68.4684 150.583L25.921 117.708C11.9885 106.942 10.2788 86.5494 22.2244 73.6147L81.3009 9.64624C86.9799 3.49702 94.9697 0 103.34 0H579.75C590.831 0 601.009 6.10769 606.222 15.8851L649.835 97.6794L679.474 153.267C684.178 162.089 684.178 172.674 679.474 181.496L475.624 563.812C471.816 570.954 465.284 576.254 457.511 578.509L424.051 588.217C410.426 592.17 395.894 586.039 389.219 573.52L371.933 541.101C367.23 532.279 367.23 521.693 371.933 512.871L518.983 237.084L548.622 181.496C553.326 172.674 553.326 162.089 548.622 153.267L527.453 113.564C522.24 103.787 512.061 97.6794 500.981 97.6794H167.712C159.341 97.6794 151.352 101.176 145.673 107.326Z" fill="#FEBD00"/>
-          <path d="M595.327 654.674L632.15 614.803C642.699 603.38 660.228 601.91 672.532 611.417L715.079 644.292C729.012 655.058 730.721 675.451 718.776 688.385L659.699 752.354C654.02 758.503 646.03 762 637.66 762H161.25C150.169 762 139.991 755.892 134.778 746.115L91.165 664.321L61.526 608.733C56.8221 599.911 56.8221 589.326 61.526 580.504L265.376 198.188C269.184 191.046 275.716 185.746 283.489 183.491L316.949 173.783C330.574 169.83 345.106 175.961 351.781 188.48L369.067 220.899C373.77 229.721 373.77 240.307 369.067 249.129L222.017 524.916L192.378 580.504C187.674 589.326 187.674 599.911 192.378 608.733L213.547 648.436C218.76 658.213 228.939 664.321 240.019 664.321H573.288C581.659 664.321 589.648 660.824 595.327 654.674Z" fill="#1E2A35"/>
-        </svg>
-            APP
-          </h1>
-          <p class="hero-desc">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Pellentesque habitant morbi tristique senectus et netus et malesuada
-            fames ac turpis egestas. Vivamus luctus urna sed urna ultricies ac
-            tempor dui sagittis.
-          </p>
-          <div class="hero-container">
-            <a href="#quienes-somos" class="hero-cta">Ver más</a>
-          </div>
+        <h1 class="hero-title">
+          El profesional que necesitás,
+          <span class="accent">a un toque</span> de distancia.
+        </h1>
+
+        <p class="hero-desc">
+          Publicá tu trabajo gratis en <strong>Zapp</strong> y recibí presupuestos de
+          profesionales verificados de tu zona. Compará, elegí y coordiná todo desde la app.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#" class="store-btn" aria-label="Descargar en App Store">
+            <img :src="appStore" alt="App Store" />
+          </a>
+          <a href="#" class="store-btn" aria-label="Descargar en Google Play">
+            <img :src="googlePlay" alt="Google Play" />
+          </a>
+          <a href="#cta" class="btn btn-primary">Publicar un trabajo</a>
         </div>
-        <figure class="hero-img-wrap">
-          <picture>
-            <source media="(max-width: 375px)" :srcset="HeroMockupMobile" />
-            <source media="(max-width: 1024px)" :srcset="HeroMockupTablet" />
-            <img
-              :src="HeroMockupdDesktop"
-              alt="Zapp en tu celular"
-              class="hero-phone"
-            />
-          </picture>
-        </figure>
+
+        <ul class="hero-stats">
+          <li>
+            <strong>+50.000</strong>
+            <span>trabajos resueltos</span>
+          </li>
+          <li>
+            <strong>4.8</strong>
+            <span>calificación</span>
+          </li>
+          <li>
+            <strong>100%</strong>
+            <span>pago protegido</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Columna mockup -->
+      <figure class="hero-figure">
+        <img :src="cellDemo" alt="App de Zapp en un celular" class="hero-phone" />
+      </figure>
+    </div>
+
+    <!-- Banda de métricas -->
+    <div class="stats-band">
+      <div class="stats-trama" :style="{ backgroundImage: `url(${trama})` }"></div>
+      <div class="container stats-band-inner">
+        <div class="stat">
+          <strong>+30.000</strong>
+          <span>usuarios activos</span>
+        </div>
+        <div class="stat">
+          <strong>+3.000</strong>
+          <span>profesionales verificados</span>
+        </div>
+        <div class="stat">
+          <strong>+300.000</strong>
+          <span>descargas de la aplicación</span>
+        </div>
+        <div class="stat">
+          <strong>-24hs</strong>
+          <span>tiempo de respuesta promedio</span>
+        </div>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import HeroMockupdDesktop from "../assets/imgs/hero/hero-mockup-desktop.png";
-import HeroMockupTablet from "../assets/imgs/hero/hero-mockup-tablet.png";
-import HeroMockupMobile from "../assets/imgs/hero/hero-mockup-mobile.png";
-import logoZappHero from "../assets/imgs/hero/logo-zapp-hero.png";
+import cellDemo from '../assets/imgs/header/cell-demo.png'
+import appStore from '../assets/imgs/header/app-store.png'
+import googlePlay from '../assets/imgs/header/google-play.png'
+import trama from '../assets/imgs/trama/trama.svg'
 </script>
 
 <style scoped>
-.logo-zapp {
-  width: 124px;
-  height: 75px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  display: inline-block;
+.hero {
+  width: 100%;
+  padding-top: 56px;
 }
 
-.hero-wrapper {
-  width: 100%;
-  height: 680px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-wrapper .container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-card {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(257.23deg, #f9efe5 0.71%, #375b8b 102.19%);
-  border-radius: 30px;
-
+.hero-inner {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 2rem;
-  min-height: 480px;
-  overflow: hidden;
-  position: relative;
+  gap: 3rem;
+  padding-bottom: 80px;
 }
 
+/* ---- Texto ---- */
 .hero-text {
-  flex: 1;
-  max-width: 520px;
-  margin-left: 130px;
+  flex: 1 1 0;
+  max-width: 560px;
+}
+
+.badge-marketplace {
+  display: inline-block;
+  background: var(--badge-bg);
+  color: var(--badge-text);
+  font-weight: 700;
+  font-size: 0.78rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 0.5rem 1.1rem;
+  border-radius: 999px;
+  margin-bottom: 1.6rem;
 }
 
 .hero-title {
-  font-size: 5.5rem;
-  font-weight: 700;
-  color: var(--text-clr);
+  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  color: var(--navy-deep);
   margin-bottom: 1.4rem;
 }
 
+.hero-title .accent {
+  color: var(--navy);
+}
+
 .hero-desc {
-  color: var(--text-clr);
-  font-size: 1.25rem;
+  font-size: 1.02rem;
+  color: var(--text);
+  max-width: 460px;
   margin-bottom: 2rem;
 }
 
-.hero-link {
-  color: #f9efe5;
+.hero-desc strong {
+  color: var(--navy-deep);
   font-weight: 700;
-  text-decoration: underline;
 }
 
-.hero-container {
+/* ---- Acciones ---- */
+.hero-actions {
   display: flex;
-  width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-bottom: 2.6rem;
+}
+
+/* Los 3 botones comparten la misma altura para alinearse en un renglón */
+.hero-actions .btn-primary {
+  height: 46px;
+  padding: 0 1.15rem;
+  font-size: 0.9rem;
+}
+
+.store-btn {
+  display: inline-flex;
+  transition: transform 0.2s ease;
+}
+
+.store-btn:hover {
+  transform: translateY(-2px);
+}
+
+.store-btn img {
+  height: 46px;
+  width: auto;
+}
+
+/* ---- Stats del hero ---- */
+.hero-stats {
+  display: flex;
+  gap: 2.6rem;
+}
+
+.hero-stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats strong {
+  font-family: var(--font-title);
+  font-size: 1.7rem;
+  color: var(--navy);
+  line-height: 1.1;
+}
+
+.hero-stats span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---- Mockup ---- */
+.hero-figure {
+  flex: 0 0 auto;
+  display: flex;
   justify-content: center;
-  gap: 1.6rem;
-}
-
-.hero-cta {
-  font-size: 1.25rem;
-  padding: 13px 36px;
-  border-radius: 10px;
-  background-color: var(--action-clr);
-  color: var(--bg-clr);
-  text-decoration: none;
-  transition: 0.2s all ease-in-out;
-}
-
-.hero-cta:hover {
-  background-color: var(--action-hover);
-}
-
-.hero-img-wrap {
-  position: relative;
-  bottom: -40px;
-  left: 32px;
 }
 
 .hero-phone {
   width: 100%;
-  object-fit: cover;
+  max-width: 420px;
+  filter: drop-shadow(0 24px 48px rgba(44, 58, 77, 0.22));
 }
 
-@media screen and (max-width: 1230px) {
-  .hero-text {
-    max-width: 520px;
-    margin-left: 30px;
-  }
-
-  .hero-desc {
-    font-size: 1rem;
-  }
-
-  .hero-title {
-    font-size: 4rem;
-  }
+/* ============================================================
+   Banda de métricas (full-bleed navy + trama)
+   ============================================================ */
+.stats-band {
+  position: relative;
+  width: 100%;
+  background: var(--navy);
+  overflow: hidden;
 }
 
-/* ── Tablet ── */
-@media (max-width: 1024px) {
-  .hero-card {
-    padding: 2.8rem 2.5rem;
-    min-height: 400px;
+.stats-trama {
+  position: absolute;
+  inset: 0;
+  background-repeat: repeat;
+  background-size: 520px auto;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.stats-band-inner {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  padding-top: 40px;
+  padding-bottom: 40px;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat strong {
+  font-family: var(--font-title);
+  font-size: 1.9rem;
+  color: #fff;
+  line-height: 1.1;
+}
+
+.stat span {
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 980px) {
+  .hero-inner {
     flex-direction: column;
-    gap: 3rem;
+    text-align: center;
+    gap: 2.5rem;
+    padding-bottom: 64px;
   }
-  .hero-title {
-    font-size: 5rem;
-  }
-  .hero-phone {
-    height: 320px;
-  }
-
   .hero-text {
-    margin-left: 0;
+    max-width: 620px;
   }
-
-  .hero-cta {
-    font-size: 1.25rem;
-  }
-
-  .hero-img-wrap {
-    position: static;
-    bottom: unset;
-    left: unset;
-  }
-
-  .hero-img-wrap img {
-    height: auto;
-  }
-
-  .hero-wrapper {
-    height: auto;
-  }
-
   .hero-desc {
-    font-size: 1.24rem;
-  }
-}
-
-/* ── Mobile ── */
-@media (max-width: 768px) {
-
-  .hero-card {
-    flex-direction: column;
-    padding: 2.2rem 1.8rem 0;
-    min-height: auto;
-    gap: 2rem;
-  }
-
-  .hero-text {
     max-width: 100%;
   }
-
-  .hero-title {
-    font-size: 3.2rem;
-    margin-bottom: 1rem;
+  .hero-actions,
+  .hero-stats {
+    justify-content: center;
   }
-
-  .hero-desc {
-    font-size: 0.9rem;
-    margin-bottom: 1.6rem;
+  .hero-phone {
+    max-width: 340px;
   }
+}
 
-  .hero-cta {
-    font-size: 1rem;
+@media (max-width: 720px) {
+  .stats-band-inner {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.75rem 1rem;
   }
+}
 
-  .hero-desc {
-    margin-bottom: 2rem;
+@media (max-width: 480px) {
+  .hero-stats {
+    gap: 1.5rem;
+  }
+  .hero-stats strong {
+    font-size: 1.4rem;
+  }
+  .hero-actions .btn-primary {
+    height: 44px;
+  }
+  .store-btn img {
+    height: 44px;
   }
 }
 </style>

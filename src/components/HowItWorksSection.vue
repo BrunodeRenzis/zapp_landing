@@ -1,182 +1,110 @@
 <template>
-  <section id="como-funciona" class="how-section">
-    <h2 class="section-title">¿Cómo funciona?</h2>
+  <section id="como-funciona" class="section how">
     <div class="container">
-      <div class="how-tabs">
-        <div class="btns">
-          <div class="container-btns">
-            <button
-              class="tab-btn-left"
-              :class="{ 'tab-active': activeTab === 'usuarios' }"
-              @click="activeTab = 'usuarios'"
-            >
-              Usuarios
-            </button>
-            <button
-              class="tab-btn-right"
-              :class="{ 'tab-active': activeTab === 'profesionales' }"
-              @click="activeTab = 'profesionales'"
-            >
-              Profesionales
-            </button>
-          </div>
-        </div>
-        <div class="video-wrap">
-          <iframe
-            :src="videos[activeTab]"
-            title="¿Cómo funciona Zapp?"
-            frameborder="0"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-            "
-            allowfullscreen
-          ></iframe>
-        </div>
+      <span class="eyebrow">Cómo funciona</span>
+      <p class="section-subtitle how-subtitle">
+        De un problema a un profesional confiable en tres pasos,
+        sin llamados ni vueltas.
+      </p>
+
+      <div class="how-grid">
+        <article v-for="step in steps" :key="step.number" class="step-card">
+          <span class="step-number" :class="step.variant">{{ step.number }}</span>
+          <h3 class="step-title">{{ step.title }}</h3>
+          <p class="step-desc">{{ step.desc }}</p>
+        </article>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref } from "vue";
-
-const activeTab = ref("usuarios");
-
-const videos = {
-  usuarios: "https://www.youtube.com/embed/NATSpYWERIE?si=c5LZevufDT41-v3z",
-  profesionales:
-    "https://www.youtube.com/embed/3ng1Vbuh1Fg?si=XW_waivqXScN34Qo",
-};
+const steps = [
+  {
+    number: 1,
+    variant: 'is-navy',
+    title: 'Publicá tu trabajo',
+    desc: 'Contá tu inconveniente en un solo formulario. Sumá fotos y la urgencia.',
+  },
+  {
+    number: 2,
+    variant: 'is-orange',
+    title: 'Recibí presupuestos',
+    desc: 'Profesionales verificados de tu zona cotizan. Compará precio, distancia y reseñas.',
+  },
+  {
+    number: 3,
+    variant: 'is-yellow',
+    title: 'Elegí y coordiná',
+    desc: 'Elegí al que más te convenza, chateá y pagá seguro. El dinero se libera al terminar.',
+  },
+]
 </script>
 
 <style scoped>
-.how-section {
-  padding: 5rem 0;
-  display: flex;
+.how-subtitle {
+  margin-bottom: 3rem;
+}
+
+.how-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.step-card {
+  background: #fff;
+  border: 2px solid #9b9b9b;
+  border-radius: 16px;
+  padding: 2rem 1.75rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.step-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(44, 58, 77, 0.1);
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 2.188rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.15rem;
+  color: #fff;
+  margin-bottom: 1.25rem;
 }
 
-.how-section .container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 2.188rem;
+.step-number.is-navy { background: var(--navy); }
+.step-number.is-orange { background: var(--orange); }
+.step-number.is-yellow {
+  background: var(--yellow);
+  color: var(--navy-deep);
 }
 
-.how-tabs {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-direction: column;
-  gap: 1rem;
+.step-title {
+  font-size: 1.25rem;
+  color: var(--navy-deep);
+  margin-bottom: 0.65rem;
 }
 
-.btns {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
+.step-desc {
+  color: var(--text);
+  font-size: 0.95rem;
 }
 
-.container-btns {
-  border-radius: 15px;
-  background-color: var(--action-clr);
-  padding: 5px;
-}
-
-.tab-btn-left,
-.tab-btn-right {
-  font-size: 0.875rem;
-  padding: 10px 20px;
-  background-color: #deac22;
-  color: var(--text-clr);
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.tab-btn-left {
-  border-radius: 15px 0 0 15px;
-}
-.tab-btn-right {
-  border-radius: 0 15px 15px 0;
-}
-
-.tab-active {
-  background-color: var(--highlight-clr) !important;
-  color: var(--bg-clr);
-}
-
-.video-wrap {
-  position: relative;
-  width: 100%;
-  padding-bottom: 52%;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #111;
-  box-shadow: 0 12px 50px rgba(55, 91, 139, 0.15);
-}
-
-.video-wrap iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* ── Tablet ── */
-@media (max-width: 1024px) {
-  .how-header {
-    gap: 1rem;
-  }
-}
-
-/* ── Mobile ── */
-@media (max-width: 768px) {
-  .how-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.2rem;
-    margin-bottom: 1.8rem;
-  }
-
-  .how-tabs {
-    width: 100%;
-  }
-
-  .video-wrap {
-    border-radius: 14px;
-    padding-bottom: 56%;
-  }
-
-  .btns {
-    justify-content: center;
-  }
-
-  .tab-btn-left,
-  .tab-btn-right {
-    padding: 5px 20px;
-  }
-
-  .video-wrap {
-    height: 370px;
-  }
-
-  .video-wrap iframe {
-    height: 100%;
+/* ============================================================
+   Responsive
+   ============================================================ */
+@media (max-width: 820px) {
+  .how-grid {
+    grid-template-columns: 1fr;
+    max-width: 460px;
+    margin: 0 auto;
   }
 }
 </style>

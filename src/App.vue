@@ -1,15 +1,13 @@
 <template>
-  <div class="app-container">
+  <div class="app">
     <NavBar />
     <main>
-      <div class="container-main">
-        <HeroSection />
-        <AboutSection />
-        <ObjectivesSection />
-        <HowItWorksSection />
-        <FeaturesSection />
-        <CTASection />
-      </div>
+      <HeroSection />
+      <CategoriesSection />
+      <HowItWorksSection />
+      <GuaranteesSection />
+      <TestimonialSection />
+      <CTASection />
     </main>
     <FooterSection />
   </div>
@@ -18,10 +16,10 @@
 <script setup>
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
-import AboutSection from './components/AboutSection.vue'
-import ObjectivesSection from './components/ObjectivesSection.vue'
+import CategoriesSection from './components/CategoriesSection.vue'
 import HowItWorksSection from './components/HowItWorksSection.vue'
-import FeaturesSection from './components/FeaturesSection.vue'
+import GuaranteesSection from './components/GuaranteesSection.vue'
+import TestimonialSection from './components/TestimonialSection.vue'
 import CTASection from './components/CTASection.vue'
 import FooterSection from './components/FooterSection.vue'
 </script>
