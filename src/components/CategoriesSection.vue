@@ -6,7 +6,7 @@
 
       <div class="categories-grid">
         <article v-for="cat in categories" :key="cat.label" class="category-card">
-          <img :src="cat.icon" :alt="cat.label" class="category-icon" />
+          <img :src="cat.icon" :alt="cat.label" class="category-icon" :class="{ 'is-small': cat.small }" />
           <span class="category-label">{{ cat.label }}</span>
         </article>
       </div>
@@ -26,11 +26,11 @@ import albanileria from '../assets/imgs/rubros/albañileria.png'
 
 const categories = [
   { label: 'Plomería', icon: plomeria },
-  { label: 'Gas', icon: gasista },
+  { label: 'Gas', icon: gasista, small: true },
   { label: 'Pintura', icon: pintor },
   { label: 'Cerrajería', icon: cerrajero },
   { label: 'Carpintería', icon: carpinteria },
-  { label: 'Electricidad', icon: electricista },
+  { label: 'Electricidad', icon: electricista, small: true },
   { label: 'Jardinería', icon: jardineria },
   { label: 'Albañilería', icon: albanileria },
 ]
@@ -52,7 +52,7 @@ const categories = [
   align-items: center;
   gap: 0.9rem;
   background: #fff;
-  border: 2px solid var(--yellow);
+  border: 2px solid #fcd2a2d6;
   border-radius: 14px;
   padding: 1rem 1.25rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -68,6 +68,12 @@ const categories = [
   height: 30px;
   object-fit: contain;
   flex-shrink: 0;
+}
+
+/* Gas y Electricidad traen menos padding interno: los achico para emparejar */
+.category-icon.is-small {
+  width: 25px;
+  height: 25px;
 }
 
 .category-label {

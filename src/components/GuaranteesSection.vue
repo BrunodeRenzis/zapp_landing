@@ -88,7 +88,6 @@ const items = [
   align-items: flex-start;
   gap: 1.1rem;
   background: var(--cream);
-  border: 2px solid var(--yellow);
   border-radius: 16px;
   padding: 1.6rem;
   transition: transform 0.2s ease, box-shadow 0.2s ease;

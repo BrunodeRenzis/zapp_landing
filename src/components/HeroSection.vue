@@ -7,7 +7,8 @@
 
         <h1 class="hero-title">
           El profesional que necesitás,
-          <span class="accent">a un toque</span> de distancia.
+          <span class="accent">a un toque</span> 
+          <p>de distancia.</p>
         </h1>
 
         <p class="hero-desc">
@@ -31,7 +32,7 @@
             <span>trabajos resueltos</span>
           </li>
           <li>
-            <strong>4.8</strong>
+            <strong>4.8 ★</strong>
             <span>calificación</span>
           </li>
           <li>
@@ -113,9 +114,10 @@ import trama from '../assets/imgs/trama/trama.svg'
 }
 
 .hero-title {
-  font-size: clamp(2.4rem, 4.6vw, 3.6rem);
+  font-size: clamp(2.4rem, 4.6vw, 4rem);
   color: var(--navy-deep);
   margin-bottom: 1.4rem;
+  width: 90%;
 }
 
 .hero-title .accent {
@@ -232,6 +234,7 @@ import trama from '../assets/imgs/trama/trama.svg'
 .stat {
   display: flex;
   flex-direction: column;
+  align-items: center;
   gap: 0.25rem;
 }
 

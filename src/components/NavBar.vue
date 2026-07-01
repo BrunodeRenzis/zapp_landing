@@ -4,6 +4,7 @@
       <!-- Logo -->
       <a href="#inicio" class="brand" @click="closeMenu">
         <img :src="logoZapp" alt="Zapp" />
+        <span class="brand-name">Zapp</span>
       </a>
 
       <!-- Navegación desktop -->
@@ -83,13 +84,22 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .brand {
   display: flex;
-  align-items: center;
+  align-items: flex-end;
+  gap: 10px;
   flex-shrink: 0;
 }
 
 .brand img {
   height: 40px;
   width: auto;
+}
+
+.brand-name {
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 2.5rem;
+  line-height: 1;
+  color: var(--navy-deep);
 }
 
 .main-nav {
@@ -101,8 +111,8 @@ onUnmounted(() => window.removeEventListener('scroll', onScroll))
 
 .main-nav a {
   color: #fff;
-  font-size: 0.92rem;
-  font-weight: 500;
+  font-size: 1rem;
+  font-weight: 700;
   transition: color 0.2s ease;
 }
 

@@ -82,7 +82,7 @@ const steps = [
 .step-number.is-navy { background: var(--navy); }
 .step-number.is-orange { background: var(--orange); }
 .step-number.is-yellow {
-  background: var(--yellow);
+  background: #D9A32F;
   color: var(--navy-deep);
 }
 
