@@ -1,182 +1,94 @@
 <template>
-  <section id="como-funciona" class="how-section">
-    <h2 class="section-title">¿Cómo funciona?</h2>
+  <section id="como-funciona" class="section how">
     <div class="container">
-      <div class="how-tabs">
-        <div class="btns">
-          <div class="container-btns">
-            <button
-              class="tab-btn-left"
-              :class="{ 'tab-active': activeTab === 'usuarios' }"
-              @click="activeTab = 'usuarios'"
-            >
-              Usuarios
-            </button>
-            <button
-              class="tab-btn-right"
-              :class="{ 'tab-active': activeTab === 'profesionales' }"
-              @click="activeTab = 'profesionales'"
-            >
-              Profesionales
-            </button>
-          </div>
+      <span class="eyebrow">Cómo funciona</span>
+      <Transition name="fade" mode="out-in">
+        <div :key="audience">
+          <h2 class="section-title">{{ content.title }}</h2>
+          <p class="section-subtitle">{{ content.subtitle }}</p>
+
+          <ol class="how-grid">
+            <li v-for="(step, i) in content.steps" :key="step.title" class="step-card">
+              <div class="step-head">
+                <span class="step-number" :class="`n-${i + 1}`" aria-hidden="true">{{ i + 1 }}</span>
+                <h3 class="step-title"><span class="sr-only">Paso {{ i + 1 }}: </span>{{ step.title }}</h3>
+              </div>
+              <p class="step-desc">{{ step.desc }}</p>
+            </li>
+          </ol>
         </div>
-        <div class="video-wrap">
-          <iframe
-            :src="videos[activeTab]"
-            title="¿Cómo funciona Zapp?"
-            frameborder="0"
-            allow="
-              accelerometer;
-              autoplay;
-              clipboard-write;
-              encrypted-media;
-              gyroscope;
-              picture-in-picture;
-            "
-            allowfullscreen
-          ></iframe>
-        </div>
-      </div>
+      </Transition>
     </div>
   </section>
 </template>
 
 <script setup>
-import { ref } from "vue";
+import { useContent } from '../composables/useContent'
 
-const activeTab = ref("usuarios");
-
-const videos = {
-  usuarios: "https://www.youtube.com/embed/NATSpYWERIE?si=c5LZevufDT41-v3z",
-  profesionales:
-    "https://www.youtube.com/embed/3ng1Vbuh1Fg?si=XW_waivqXScN34Qo",
-};
+const { audience, content } = useContent('how')
 </script>
 
 <style scoped>
-.how-section {
-  padding: 5rem 0;
+/* Desde el menú: el título chico queda a --aire-ancla de la barra */
+.how {
+  scroll-margin-top: calc(var(--header-h) + var(--aire-ancla) - var(--pad));
+}
+
+.how-grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-top: 3rem;
+}
+
+.step-card {
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-card);
+  padding: 1.5rem 1.6rem 1.75rem;
+}
+
+.step-head {
   display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
+}
+
+.step-number {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 2.188rem;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-family: var(--font-title);
+  font-weight: 700;
+  font-size: 1.2rem;
+  color: var(--blanco);
+  flex-shrink: 0;
 }
 
-.how-section .container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 2.188rem;
+.n-1 { background: var(--azul); }
+.n-2 { background: var(--terracota-dark); }
+.n-3 { background: var(--amarillo); color: var(--dark); }
+
+.step-title {
+  font-size: 1.2rem;
 }
 
-.how-tabs {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-  flex-direction: column;
-  gap: 1rem;
+.step-desc {
+  font-size: 0.975rem;
 }
 
-.btns {
-  width: 100%;
-  display: flex;
-  justify-content: flex-end;
-  align-items: center;
-}
-
-.container-btns {
-  border-radius: 15px;
-  background-color: var(--action-clr);
-  padding: 5px;
-}
-
-.tab-btn-left,
-.tab-btn-right {
-  font-size: 0.875rem;
-  padding: 10px 20px;
-  background-color: #deac22;
-  color: var(--text-clr);
-  border: none;
-  cursor: pointer;
-  transition: background-color 0.2s ease;
-}
-
-.tab-btn-left {
-  border-radius: 15px 0 0 15px;
-}
-.tab-btn-right {
-  border-radius: 0 15px 15px 0;
-}
-
-.tab-active {
-  background-color: var(--highlight-clr) !important;
-  color: var(--bg-clr);
-}
-
-.video-wrap {
-  position: relative;
-  width: 100%;
-  padding-bottom: 52%;
-  border-radius: 20px;
-  overflow: hidden;
-  background: #111;
-  box-shadow: 0 12px 50px rgba(55, 91, 139, 0.15);
-}
-
-.video-wrap iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  border: none;
-}
-
-/* ── Tablet ── */
-@media (max-width: 1024px) {
-  .how-header {
-    gap: 1rem;
-  }
-}
-
-/* ── Mobile ── */
-@media (max-width: 768px) {
-  .how-header {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 1.2rem;
-    margin-bottom: 1.8rem;
-  }
-
-  .how-tabs {
-    width: 100%;
-  }
-
-  .video-wrap {
-    border-radius: 14px;
-    padding-bottom: 56%;
-  }
-
-  .btns {
-    justify-content: center;
-  }
-
-  .tab-btn-left,
-  .tab-btn-right {
-    padding: 5px 20px;
-  }
-
-  .video-wrap {
-    height: 370px;
-  }
-
-  .video-wrap iframe {
-    height: 100%;
+@media (max-width: 860px) {
+  .how-grid {
+    grid-template-columns: 1fr;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 </style>

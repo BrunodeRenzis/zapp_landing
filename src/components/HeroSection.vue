@@ -1,234 +1,333 @@
 <template>
-  <section id="inicio" class="hero-wrapper">
-    <div class="container">
-      <div class="hero-card">
-        <div class="hero-text">
+  <section id="inicio" class="hero">
+    <div class="container hero-inner">
+      <!-- Columna texto -->
+      <div class="hero-text">
+        <!-- En celular el selector no entra en la barra: va acá arriba -->
+        <AudienceToggle variant="light" class="hero-toggle" />
 
-          <h1 class="arvo hero-title">
-        <svg width="70" height="70" viewBox="0 0 741 762" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M145.673 107.326L108.85 147.197C98.3008 158.62 80.7723 160.09 68.4684 150.583L25.921 117.708C11.9885 106.942 10.2788 86.5494 22.2244 73.6147L81.3009 9.64624C86.9799 3.49702 94.9697 0 103.34 0H579.75C590.831 0 601.009 6.10769 606.222 15.8851L649.835 97.6794L679.474 153.267C684.178 162.089 684.178 172.674 679.474 181.496L475.624 563.812C471.816 570.954 465.284 576.254 457.511 578.509L424.051 588.217C410.426 592.17 395.894 586.039 389.219 573.52L371.933 541.101C367.23 532.279 367.23 521.693 371.933 512.871L518.983 237.084L548.622 181.496C553.326 172.674 553.326 162.089 548.622 153.267L527.453 113.564C522.24 103.787 512.061 97.6794 500.981 97.6794H167.712C159.341 97.6794 151.352 101.176 145.673 107.326Z" fill="#FEBD00"/>
-          <path d="M595.327 654.674L632.15 614.803C642.699 603.38 660.228 601.91 672.532 611.417L715.079 644.292C729.012 655.058 730.721 675.451 718.776 688.385L659.699 752.354C654.02 758.503 646.03 762 637.66 762H161.25C150.169 762 139.991 755.892 134.778 746.115L91.165 664.321L61.526 608.733C56.8221 599.911 56.8221 589.326 61.526 580.504L265.376 198.188C269.184 191.046 275.716 185.746 283.489 183.491L316.949 173.783C330.574 169.83 345.106 175.961 351.781 188.48L369.067 220.899C373.77 229.721 373.77 240.307 369.067 249.129L222.017 524.916L192.378 580.504C187.674 589.326 187.674 599.911 192.378 608.733L213.547 648.436C218.76 658.213 228.939 664.321 240.019 664.321H573.288C581.659 664.321 589.648 660.824 595.327 654.674Z" fill="#1E2A35"/>
-        </svg>
-            APP
-          </h1>
-          <p class="hero-desc">
-            Lorem ipsum dolor sit amet, consectetur adipiscing elit.
-            Pellentesque habitant morbi tristique senectus et netus et malesuada
-            fames ac turpis egestas. Vivamus luctus urna sed urna ultricies ac
-            tempor dui sagittis.
-          </p>
-          <div class="hero-container">
-            <a href="#quienes-somos" class="hero-cta">Ver más</a>
+        <Transition name="fade" mode="out-in">
+          <div :key="audience" class="hero-copy">
+            <span class="hero-chip">{{ content.chip }}</span>
+            <h1 class="hero-title">
+              {{ content.title[0] }} <span class="accent">{{ content.title[1] }}</span> {{ content.title[2] }}
+            </h1>
+            <p class="hero-desc">{{ content.desc }}</p>
+
+            <div class="hero-actions">
+              <a :href="content.primary.href" class="btn btn-primary" v-bind="externalAttrs(content.primary.href)">
+                {{ content.primary.label }}
+              </a>
+              <a :href="content.secondary.href" class="btn btn-outline">{{ content.secondary.label }}</a>
+            </div>
           </div>
-        </div>
-        <figure class="hero-img-wrap">
-          <picture>
-            <source media="(max-width: 375px)" :srcset="HeroMockupMobile" />
-            <source media="(max-width: 1024px)" :srcset="HeroMockupTablet" />
-            <img
-              :src="HeroMockupdDesktop"
-              alt="Zapp en tu celular"
-              class="hero-phone"
-            />
-          </picture>
-        </figure>
+        </Transition>
+
+        <StoreButtons id="descargar" class="hero-stores" />
+
+        <Transition name="fade" mode="out-in">
+          <ul :key="audience" class="hero-stats">
+            <li v-for="stat in content.stats" :key="stat.label">
+              <strong>{{ stat.value }}</strong>
+              <span>{{ stat.label }}</span>
+            </li>
+          </ul>
+        </Transition>
+      </div>
+
+      <!-- Columna celular -->
+      <div class="hero-visual">
+        <Transition name="fade" mode="out-in">
+          <div :key="audience" class="hero-phone-wrap">
+            <PhoneMockup :screen="content.screen" :alt="content.screenAlt" />
+            <div
+              v-for="(badge, i) in content.badges"
+              :key="badge.title"
+              class="hero-badge"
+              :class="`badge-${i + 1}`"
+              aria-hidden="true"
+            >
+              <span class="badge-icon" :class="`tone-${badge.tone}`">
+                <AppIcon :name="badge.icon" :size="18" />
+              </span>
+              <span class="badge-text">
+                <strong>{{ badge.title }}</strong>
+                <span>{{ badge.text }}</span>
+              </span>
+            </div>
+          </div>
+        </Transition>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import HeroMockupdDesktop from "../assets/imgs/hero/hero-mockup-desktop.png";
-import HeroMockupTablet from "../assets/imgs/hero/hero-mockup-tablet.png";
-import HeroMockupMobile from "../assets/imgs/hero/hero-mockup-mobile.png";
-import logoZappHero from "../assets/imgs/hero/logo-zapp-hero.png";
+import AudienceToggle from './AudienceToggle.vue'
+import StoreButtons from './StoreButtons.vue'
+import PhoneMockup from './PhoneMockup.vue'
+import AppIcon from './AppIcon.vue'
+import { useContent } from '../composables/useContent'
+import { isExternal } from '../config'
+
+const { audience, content } = useContent('hero')
+
+const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {})
 </script>
 
 <style scoped>
-.logo-zapp {
-  width: 124px;
-  height: 75px;
-  background-size: contain;
-  background-repeat: no-repeat;
-  background-position: center;
-  display: inline-block;
-}
-
-.hero-wrapper {
-  width: 100%;
-  height: 680px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-wrapper .container {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.hero-card {
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(257.23deg, #f9efe5 0.71%, #375b8b 102.19%);
-  border-radius: 30px;
-
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
-  min-height: 480px;
-  overflow: hidden;
+.hero {
   position: relative;
+  width: 100%;
+  overflow: hidden;
+  /* Manchas suaves de fondo tal cual Figma: azul arriba a la derecha y
+     terracota abajo a la izquierda, al 12% (con los colores de la app) */
+  background:
+    radial-gradient(circle 270px at calc(100% - 100px) 130px, rgba(55, 91, 139, 0.12), rgba(55, 91, 139, 0)),
+    radial-gradient(circle 200px at 50px 83%, rgba(216, 125, 74, 0.12), rgba(216, 125, 74, 0)),
+    var(--crema);
 }
 
+.hero-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
+  align-items: center;
+  gap: 3rem;
+  padding-top: 56px;
+  padding-bottom: 72px;
+}
+
+/* ---- Texto ---- */
 .hero-text {
-  flex: 1;
-  max-width: 520px;
-  margin-left: 130px;
+  max-width: 580px;
+}
+
+.hero-toggle {
+  display: none;
+}
+
+/* Colores del cartel tal cual el diseño de Figma */
+.hero-chip {
+  display: inline-block;
+  background: #F6E7D9;
+  border: 1px solid #ECCFB6;
+  color: #B96A3C;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  margin-bottom: 1.25rem;
 }
 
 .hero-title {
-  font-size: 5.5rem;
-  font-weight: 700;
-  color: var(--text-clr);
-  margin-bottom: 1.4rem;
+  font-size: clamp(2.25rem, 2.125rem + 0.94vw, 3.25rem);
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
+}
+
+.hero-title .accent {
+  color: var(--azul);
 }
 
 .hero-desc {
-  color: var(--text-clr);
-  font-size: 1.25rem;
-  margin-bottom: 2rem;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  max-width: 520px;
+  margin-bottom: 1.75rem;
 }
 
-.hero-link {
-  color: #f9efe5;
-  font-weight: 700;
-  text-decoration: underline;
-}
-
-.hero-container {
+/* ---- Acciones ---- */
+.hero-actions {
   display: flex;
-  width: 100%;
-  justify-content: center;
-  gap: 1.6rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
-.hero-cta {
-  font-size: 1.25rem;
-  padding: 13px 36px;
-  border-radius: 10px;
-  background-color: var(--action-clr);
-  color: var(--bg-clr);
-  text-decoration: none;
-  transition: 0.2s all ease-in-out;
+.hero-stores {
+  margin-bottom: 2.25rem;
 }
 
-.hero-cta:hover {
-  background-color: var(--action-hover);
+/* ---- Números chicos ---- */
+.hero-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
 }
 
-.hero-img-wrap {
+.hero-stats li {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-stats strong {
+  font-family: var(--font-title);
+  font-size: 1.75rem;
+  line-height: 1.1;
+  color: var(--azul);
+}
+
+.hero-stats span {
+  font-size: 0.875rem;
+}
+
+/* ---- Celular ---- */
+.hero-visual {
+  display: flex;
+  justify-content: flex-start;
+  padding-left: 24px;
+}
+
+.hero-phone-wrap {
   position: relative;
-  bottom: -40px;
-  left: 32px;
 }
 
-.hero-phone {
-  width: 100%;
-  object-fit: cover;
+/* Carteles flotantes: casi todo afuera del celular para no tapar la pantalla */
+.hero-badge {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.65rem;
+  border-radius: var(--radio-chico);
+  background: var(--blanco);
+  box-shadow: var(--sombra-flotante);
+  white-space: nowrap;
+  animation: flotar 6s ease-in-out infinite;
 }
 
-@media screen and (max-width: 1230px) {
-  .hero-text {
-    max-width: 520px;
-    margin-left: 30px;
-  }
+/* --solape = cuánto entra el cartel sobre el celular (menos espacio, más solape) */
+.hero-phone-wrap {
+  --solape: 16px;
+}
 
-  .hero-desc {
-    font-size: 1rem;
-  }
+.badge-1 {
+  top: 64px;
+  right: calc(100% - var(--solape));
+}
 
-  .hero-title {
-    font-size: 4rem;
+.badge-2 {
+  bottom: 120px;
+  left: calc(100% - var(--solape));
+  animation-delay: -3s;
+}
+
+.badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--blanco);
+  flex-shrink: 0;
+}
+
+.tone-azul { background: var(--azul); }
+.tone-terracota { background: var(--terracota-dark); }
+
+.badge-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.badge-text strong {
+  font-size: 0.9rem;
+  color: var(--dark);
+}
+
+.badge-text span {
+  font-size: 0.78rem;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* ============================================================
+   Responsive
+   ============================================================ */
+/* En pantallas anchas sobra lugar a la derecha: el celular va centrado en su
+   columna para alejarlo del título */
+@media (min-width: 1400px) {
+  .hero-visual {
+    justify-content: center;
+    padding-left: 0;
   }
 }
 
-/* ── Tablet ── */
-@media (max-width: 1024px) {
-  .hero-card {
-    padding: 2.8rem 2.5rem;
-    min-height: 400px;
-    flex-direction: column;
+@media (max-width: 1279px) {
+  .hero-phone-wrap { --solape: 68px; }
+}
+
+@media (max-width: 1100px) {
+  .hero-inner {
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .hero-visual {
+    justify-content: center;
+    padding-left: 0;
+  }
+  .hero-phone-wrap { --solape: 108px; }
+  .hero-badge { padding: 0.5rem 0.75rem 0.5rem 0.55rem; }
+  .badge-text strong { font-size: 0.82rem; }
+  .badge-text span { font-size: 0.72rem; }
+}
+
+@media (max-width: 960px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    text-align: center;
     gap: 3rem;
+    padding-top: 32px;
+    padding-bottom: 64px;
   }
-  .hero-title {
-    font-size: 5rem;
-  }
-  .hero-phone {
-    height: 320px;
-  }
-
   .hero-text {
-    margin-left: 0;
+    max-width: 620px;
   }
-
-  .hero-cta {
-    font-size: 1.25rem;
+  .hero-toggle {
+    display: inline-flex;
+    margin-bottom: 1.5rem;
   }
-
-  .hero-img-wrap {
-    position: static;
-    bottom: unset;
-    left: unset;
-  }
-
-  .hero-img-wrap img {
-    height: auto;
-  }
-
-  .hero-wrapper {
-    height: auto;
-  }
-
+  .hero-phone-wrap { --solape: 16px; }
   .hero-desc {
-    font-size: 1.24rem;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero-actions,
+  .hero-stats,
+  .hero-stores {
+    justify-content: center;
   }
 }
 
-/* ── Mobile ── */
-@media (max-width: 768px) {
+@media (max-width: 700px) {
+  .hero-phone-wrap { --solape: 58px; }
+}
 
-  .hero-card {
-    flex-direction: column;
-    padding: 2.2rem 1.8rem 0;
-    min-height: auto;
-    gap: 2rem;
+@media (max-width: 560px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
   }
-
-  .hero-text {
-    max-width: 100%;
+  .hero-stats {
+    gap: 1rem 1.5rem;
   }
-
-  .hero-title {
-    font-size: 3.2rem;
-    margin-bottom: 1rem;
+  .hero-stats strong {
+    font-size: 1.45rem;
   }
-
-  .hero-desc {
-    font-size: 0.9rem;
-    margin-bottom: 1.6rem;
+  /* En celulares no hay lugar a los costados: sin carteles, la pantalla se ve entera */
+  .hero-badge {
+    display: none;
   }
+}
 
-  .hero-cta {
-    font-size: 1rem;
-  }
-
-  .hero-desc {
-    margin-bottom: 2rem;
+@media (max-width: 380px) {
+  .hero-toggle button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
   }
 }
 </style>

@@ -1,78 +1,62 @@
-<script setup>
-import ProfessionalsBanner from "../assets/imgs/impulsar-proyecto/banner-profesionales.jpg";
-import UsersBanner from "../assets/imgs/impulsar-proyecto/banner-users.jpg";
-import CTAItem from "./CTAItem.vue";
-
-const ctaItems = [
-  {
-    ctaTitle: "Profesionales",
-    ctaDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.Pellentesque habitant morbi tristique senectus et netus et malesuadafames ac turpis egestas. Vivamus luctus urna sed urna ultricies ac tempordui sagittis elementum. Nam libero tempore cum soluta nobis.",
-    ctaTextBtn: "Quiero ser profesional",
-    bgClr: "linear-gradient(to top, rgba(55, 91, 139, 0.92) 0%, rgba(55, 91, 139, 0.55) 100%)" ,
-    img: ProfessionalsBanner,
-    btnClr: "var(--titles-clr)"
-  },
-  {
-    ctaTitle: "Usuarios",
-    ctaDescription: "Lorem ipsum dolor sit amet, consectetur adipiscing elit.Pellentesque habitant morbi tristique senectus et netus et malesuadafames ac turpis egestas. Vivamus luctus urna sed urna ultricies ac tempordui sagittis elementum. Nam libero tempore cum soluta nobis.",
-    ctaTextBtn: "Quiero solucionar mi problema",
-    bgClr: "linear-gradient(to top, rgba(216, 125, 74, 0.92) 0%, rgba(216, 125, 74, 0.55) 100%)" ,
-    img: UsersBanner,
-    btnClr: "var(--action-clr)"
-  }
-]
-</script>
-
 <template>
-  <section id="cta" class="cta-section">
+  <section id="cta" class="section cta">
     <div class="container">
-      <h2 class="section-title">¡Ayudanos a impulsar el proyecto!</h2>
-      <div class="cta-cards">
-        <CTAItem v-for="(item, i) in ctaItems" 
-          :key="i"
-          :ctaTitle="item.ctaTitle"
-          :ctaDescription="item.ctaDescription"
-          :ctaTextBtn="item.ctaTextBtn"
-          :bgClr="item.bgClr"
-          :img="item.img"
-          :btnClr="item.btnClr"
-          />
+      <!-- Fondo tal cual el diseño de Figma: degradé azul con círculos (en vectores) -->
+      <div class="cta-banner">
+        <Transition name="fade" mode="out-in">
+          <div :key="audience" class="cta-content">
+            <h2 class="cta-title">{{ content.title }}</h2>
+            <p class="cta-text">{{ content.text }}</p>
+            <a :href="content.button.href" class="btn btn-light" v-bind="externalAttrs(content.button.href)">
+              {{ content.button.label }}
+            </a>
+          </div>
+        </Transition>
       </div>
     </div>
   </section>
 </template>
 
+<script setup>
+import { useContent } from '../composables/useContent'
+import { isExternal } from '../config'
+
+const { audience, content } = useContent('cta')
+
+const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {})
+</script>
+
 <style scoped>
-.cta-section {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding-top: 5rem;
+.cta {
+  padding-top: 0;
 }
 
-.cta-section .container {
-  width: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  flex-direction: column;
-  gap: 2rem;
+.cta-banner {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: url('../assets/imgs/fondos/cta-fondo.svg') center / cover no-repeat, var(--azul);
+  padding: 4rem 2rem;
+  text-align: center;
 }
 
-.cta-heading {
-  margin-bottom: 2.5rem;
+.cta-title {
+  color: var(--blanco);
+  font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.25rem);
+  margin-bottom: 0.75rem;
 }
 
-.cta-cards {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+.cta-text {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.0625rem;
+  max-width: 520px;
+  margin: 0 auto 1.75rem;
 }
 
-@media screen and (max-width: 768px) {
-  .cta-cards {
-    grid-template-columns: 1fr;
+@media (max-width: 640px) {
+  .cta-banner {
+    padding: 3rem 1.25rem;
+    border-radius: var(--radio-card);
   }
 }
 </style>
