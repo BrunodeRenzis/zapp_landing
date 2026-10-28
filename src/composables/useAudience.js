@@ -1,28 +1,30 @@
 import { ref, readonly } from 'vue'
 
 /**
- * Estado global del público objetivo de la landing.
+ * Público objetivo de la landing ("Para clientes" / "Para profesionales").
  *
- * Hoy el toggle "Para clientes / Para profesionales" solo cambia este estado
- * (no cambia el contenido todavía), pero queda centralizado acá para que, a
- * futuro, cualquier componente pueda leer `audience` y mostrar copy/CTAs
- * distintos según el público. Por ejemplo:
- *
- *   const { audience } = useAudience()
- *   const titulo = computed(() => audience.value === 'profesionales' ? '...' : '...')
- *
- * Al ser un ref a nivel de módulo, el estado es un singleton compartido por
- * todos los componentes que importen este composable.
+ * Es un ref a nivel de módulo: todos los componentes comparten el mismo
+ * estado y cada sección muestra su contenido según `audience` (ver
+ * src/content.js). Se guarda en la URL (?para=profesionales) para poder
+ * compartir el link directo a la versión para profesionales.
  */
 
 export const AUDIENCES = ['clientes', 'profesionales']
 
-const audience = ref('clientes')
+const fromUrl = () => {
+  const value = new URLSearchParams(window.location.search).get('para')
+  return AUDIENCES.includes(value) ? value : 'clientes'
+}
+
+const audience = ref(fromUrl())
 
 function setAudience(value) {
-  if (AUDIENCES.includes(value)) {
-    audience.value = value
-  }
+  if (!AUDIENCES.includes(value) || value === audience.value) return
+  audience.value = value
+  const url = new URL(window.location.href)
+  if (value === 'clientes') url.searchParams.delete('para')
+  else url.searchParams.set('para', value)
+  window.history.replaceState(null, '', url)
 }
 
 export function useAudience() {

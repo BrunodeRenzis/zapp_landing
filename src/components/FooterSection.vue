@@ -2,21 +2,21 @@
   <footer class="site-footer">
     <div class="container footer-top">
       <div class="footer-brand">
-        <a href="#inicio" class="footer-logo">
-          <img :src="logoZapp" alt="Zapp" />
+        <a href="#inicio" class="footer-logo" aria-label="Zapp, ir al inicio">
+          <BrandLogo :size="32" />
         </a>
         <p class="footer-desc">
-          El marketplace de oficios que conecta a usuarios con
+          El marketplace de oficios que conecta a clientes con
           profesionales verificados de su zona.
         </p>
       </div>
 
-      <nav class="footer-cols">
+      <nav class="footer-cols" aria-label="Pie de página">
         <div v-for="col in columns" :key="col.title" class="footer-col">
-          <h4 class="footer-col-title">{{ col.title }}</h4>
+          <h2 class="footer-col-title">{{ col.title }}</h2>
           <ul>
             <li v-for="link in col.links" :key="link.label">
-              <a :href="link.href">{{ link.label }}</a>
+              <a :href="link.href" v-bind="externalAttrs(link.href)">{{ link.label }}</a>
             </li>
           </ul>
         </div>
@@ -31,16 +31,19 @@
 </template>
 
 <script setup>
-import logoZapp from '../assets/imgs/logo/logo_zapp.png'
+import BrandLogo from './BrandLogo.vue'
+import { LINKS, isExternal } from '../config'
+
+const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {})
 
 const columns = [
   {
     title: 'Producto',
     links: [
       { label: 'Cómo funciona', href: '#como-funciona' },
+      { label: 'Rubros', href: '#rubros' },
       { label: 'Garantías', href: '#garantias' },
-      { label: 'Planes', href: '#' },
-      { label: 'Preguntas frecuentes', href: '#' },
+      { label: 'Ingresar a la app', href: LINKS.ingresar },
     ],
   },
   {
@@ -66,8 +69,8 @@ const columns = [
 <style scoped>
 .site-footer {
   width: 100%;
-  background: var(--footer-bg);
-  color: rgba(255, 255, 255, 0.7);
+  background: var(--dark);
+  color: rgba(255, 255, 255, 0.72);
   padding: 64px 0 32px;
 }
 
@@ -83,47 +86,41 @@ const columns = [
   max-width: 320px;
 }
 
-.footer-logo img {
-  height: 38px;
-  width: auto;
-  margin-bottom: 1.1rem;
+.footer-logo {
+  display: inline-flex;
+  margin-bottom: 1rem;
 }
 
 .footer-desc {
-  color: rgba(255, 255, 255, 0.6);
   font-size: 0.92rem;
 }
 
 .footer-cols {
   display: flex;
-  gap: 4rem;
+  gap: 4.5rem;
   flex-wrap: wrap;
 }
 
 .footer-col-title {
-  color: #fff;
-  font-family: var(--font-text);
-  font-weight: 700;
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 1.1rem;
+  color: var(--blanco);
+  font-family: var(--font-title);
+  font-size: 1rem;
+  margin-bottom: 1rem;
 }
 
 .footer-col ul {
   display: flex;
   flex-direction: column;
-  gap: 0.7rem;
+  gap: 0.6rem;
 }
 
 .footer-col a {
-  color: rgba(255, 255, 255, 0.68);
-  font-size: 0.9rem;
+  font-size: 0.92rem;
   transition: color 0.2s ease;
 }
 
 .footer-col a:hover {
-  color: #fff;
+  color: var(--blanco);
 }
 
 .footer-bottom {
@@ -134,19 +131,15 @@ const columns = [
   padding-top: 1.75rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
   font-size: 0.85rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.6);
 }
 
-/* ============================================================
-   Responsive
-   ============================================================ */
 @media (max-width: 720px) {
   .footer-cols {
     gap: 2.5rem;
   }
   .footer-bottom {
     flex-direction: column;
-    text-align: center;
   }
 }
 </style>

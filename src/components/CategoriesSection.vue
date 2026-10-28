@@ -1,98 +1,109 @@
 <template>
-  <section id="categorias" class="section categories">
+  <section id="rubros" class="section categories">
     <div class="container">
       <span class="eyebrow">Todos los oficios</span>
-      <h2 class="section-title">Sea lo que sea, hay<br />alguien que lo resuelve</h2>
+      <Transition name="fade" mode="out-in">
+        <h2 :key="audience" class="section-title categories-title">{{ content.title }}</h2>
+      </Transition>
 
-      <div class="categories-grid">
-        <article v-for="cat in categories" :key="cat.label" class="category-card">
-          <img :src="cat.icon" :alt="cat.label" class="category-icon" :class="{ 'is-small': cat.small }" />
+      <ul class="categories-grid">
+        <li v-for="cat in CATEGORIES" :key="cat.label" class="category-card">
+          <span class="category-icon">
+            <AppIcon :name="cat.icon" :size="22" />
+          </span>
           <span class="category-label">{{ cat.label }}</span>
-        </article>
-      </div>
+        </li>
+      </ul>
     </div>
   </section>
 </template>
 
 <script setup>
-import plomeria from '../assets/imgs/rubros/plomeria.png'
-import gasista from '../assets/imgs/rubros/gasista.png'
-import pintor from '../assets/imgs/rubros/pintor.png'
-import cerrajero from '../assets/imgs/rubros/cerrajero.png'
-import carpinteria from '../assets/imgs/rubros/carpinteria.png'
-import electricista from '../assets/imgs/rubros/electricista.png'
-import jardineria from '../assets/imgs/rubros/jardinería.png'
-import albanileria from '../assets/imgs/rubros/albañileria.png'
+import AppIcon from './AppIcon.vue'
+import { CATEGORIES } from '../content'
+import { useContent } from '../composables/useContent'
 
-const categories = [
-  { label: 'Plomería', icon: plomeria },
-  { label: 'Gas', icon: gasista, small: true },
-  { label: 'Pintura', icon: pintor },
-  { label: 'Cerrajería', icon: cerrajero },
-  { label: 'Carpintería', icon: carpinteria },
-  { label: 'Electricidad', icon: electricista, small: true },
-  { label: 'Jardinería', icon: jardineria },
-  { label: 'Albañilería', icon: albanileria },
-]
+// Íconos de línea iguales a los de la app (sin imágenes ni fondos)
+const { audience, content } = useContent('categories')
 </script>
 
 <style scoped>
-.section-title {
-  margin-bottom: 3rem;
+/* Sin espacio arriba (viene pegada a "Cómo funciona"); desde el menú, el
+   título chico queda a --aire-ancla de la barra */
+.categories {
+  padding-top: 0;
+  scroll-margin-top: calc(var(--header-h) + var(--aire-ancla));
 }
 
+.categories-title {
+  max-width: 560px;
+  margin: 0 auto 3rem;
+}
+
+/* minmax(0, 1fr): una palabra larga ("Electricidad") no puede ensanchar la
+   columna más allá de la pantalla */
 .categories-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.1rem;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
 }
 
 .category-card {
   display: flex;
   align-items: center;
-  gap: 0.9rem;
-  background: #fff;
-  border: 2px solid #fcd2a2d6;
-  border-radius: 14px;
-  padding: 1rem 1.25rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.category-card:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 12px 28px rgba(44, 58, 77, 0.1);
+  gap: 0.85rem;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-chico);
+  box-shadow: var(--sombra-card);
+  padding: 1rem 1.1rem;
 }
 
 .category-icon {
-  width: 30px;
-  height: 30px;
-  object-fit: contain;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 12px;
+  background: rgba(55, 91, 139, 0.1);
+  color: var(--azul);
   flex-shrink: 0;
 }
 
-/* Gas y Electricidad traen menos padding interno: los achico para emparejar */
-.category-icon.is-small {
-  width: 25px;
-  height: 25px;
-}
-
 .category-label {
-  font-family: var(--font-title);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: var(--navy-deep);
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--dark);
 }
 
-/* ============================================================
-   Responsive
-   ============================================================ */
 @media (max-width: 920px) {
   .categories-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-@media (max-width: 460px) {
+/* Celulares: tarjetas más compactas para que entren las dos columnas */
+@media (max-width: 420px) {
+  .categories-grid {
+    gap: 0.75rem;
+  }
+  .category-card {
+    padding: 0.75rem;
+    gap: 0.5rem;
+  }
+  .category-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 10px;
+  }
+  .category-label {
+    font-size: 0.94rem;
+  }
+}
+
+/* Celulares angostos: un rubro debajo del otro */
+@media (max-width: 370px) {
   .categories-grid {
     grid-template-columns: 1fr;
   }

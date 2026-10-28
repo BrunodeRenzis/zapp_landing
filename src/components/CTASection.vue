@@ -1,59 +1,62 @@
 <template>
   <section id="cta" class="section cta">
     <div class="container">
-      <div class="cta-banner" :style="{ backgroundImage: `url(${banner})` }">
-        <h2 class="cta-title">¿Tenés un problema en casa?</h2>
-        <p class="cta-subtitle">
-          Publicalo gratis y recibí presupuestos hoy mismo. Sin compromiso.
-        </p>
-        <a href="#inicio" class="btn btn-light cta-btn">Publicar un trabajo</a>
+      <!-- Fondo tal cual el diseño de Figma: degradé azul con círculos (en vectores) -->
+      <div class="cta-banner">
+        <Transition name="fade" mode="out-in">
+          <div :key="audience" class="cta-content">
+            <h2 class="cta-title">{{ content.title }}</h2>
+            <p class="cta-text">{{ content.text }}</p>
+            <a :href="content.button.href" class="btn btn-light" v-bind="externalAttrs(content.button.href)">
+              {{ content.button.label }}
+            </a>
+          </div>
+        </Transition>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import banner from '../assets/imgs/cta/banner-cta.png'
+import { useContent } from '../composables/useContent'
+import { isExternal } from '../config'
+
+const { audience, content } = useContent('cta')
+
+const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {})
 </script>
 
 <style scoped>
+.cta {
+  padding-top: 0;
+}
+
 .cta-banner {
   position: relative;
-  background-color: var(--navy);
-  background-size: cover;
-  background-position: center;
+  overflow: hidden;
   border-radius: 28px;
+  background: url('../assets/imgs/fondos/cta-fondo.svg') center / cover no-repeat, var(--azul);
   padding: 4rem 2rem;
   text-align: center;
-  overflow: hidden;
 }
 
 .cta-title {
-  color: #fff;
-  font-size: 2rem;
-  margin-bottom: 0.9rem;
+  color: var(--blanco);
+  font-size: clamp(1.6rem, 1.1rem + 1.5vw, 2.25rem);
+  margin-bottom: 0.75rem;
 }
 
-.cta-subtitle {
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 1.02rem;
+.cta-text {
+  color: rgba(255, 255, 255, 0.88);
+  font-size: 1.0625rem;
   max-width: 520px;
-  margin: 0 auto 1.8rem;
+  margin: 0 auto 1.75rem;
 }
 
-.cta-btn {
-  padding: 0.85rem 2rem;
-}
-
-/* ============================================================
-   Responsive
-   ============================================================ */
 @media (max-width: 640px) {
   .cta-banner {
-    padding: 3rem 1.5rem;
-  }
-  .cta-title {
-    font-size: 1.5rem;
+    padding: 3rem 1.25rem;
+    border-radius: var(--radio-card);
   }
 }
 </style>

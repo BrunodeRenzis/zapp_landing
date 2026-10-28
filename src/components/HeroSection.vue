@@ -3,173 +3,156 @@
     <div class="container hero-inner">
       <!-- Columna texto -->
       <div class="hero-text">
-        <span class="badge-marketplace">Marketplace de oficios</span>
+        <!-- En celular el selector no entra en la barra: va acá arriba -->
+        <AudienceToggle variant="light" class="hero-toggle" />
 
-        <h1 class="hero-title">
-          El profesional que necesitás,
-          <span class="accent">a un toque</span> 
-          <p>de distancia.</p>
-        </h1>
+        <Transition name="fade" mode="out-in">
+          <div :key="audience" class="hero-copy">
+            <span class="hero-chip">{{ content.chip }}</span>
+            <h1 class="hero-title">
+              {{ content.title[0] }} <span class="accent">{{ content.title[1] }}</span> {{ content.title[2] }}
+            </h1>
+            <p class="hero-desc">{{ content.desc }}</p>
 
-        <p class="hero-desc">
-          Publicá tu trabajo gratis en <strong>Zapp</strong> y recibí presupuestos de
-          profesionales verificados de tu zona. Compará, elegí y coordiná todo desde la app.
-        </p>
+            <div class="hero-actions">
+              <a :href="content.primary.href" class="btn btn-primary" v-bind="externalAttrs(content.primary.href)">
+                {{ content.primary.label }}
+              </a>
+              <a :href="content.secondary.href" class="btn btn-outline">{{ content.secondary.label }}</a>
+            </div>
+          </div>
+        </Transition>
 
-        <div class="hero-actions">
-          <a href="#" class="store-btn" aria-label="Descargar en App Store">
-            <img :src="appStore" alt="App Store" />
-          </a>
-          <a href="#" class="store-btn" aria-label="Descargar en Google Play">
-            <img :src="googlePlay" alt="Google Play" />
-          </a>
-          <a href="#cta" class="btn btn-primary">Publicar un trabajo</a>
-        </div>
+        <StoreButtons id="descargar" class="hero-stores" />
 
-        <ul class="hero-stats">
-          <li>
-            <strong>+50.000</strong>
-            <span>trabajos resueltos</span>
-          </li>
-          <li>
-            <strong>4.8 ★</strong>
-            <span>calificación</span>
-          </li>
-          <li>
-            <strong>100%</strong>
-            <span>pago protegido</span>
-          </li>
-        </ul>
+        <Transition name="fade" mode="out-in">
+          <ul :key="audience" class="hero-stats">
+            <li v-for="stat in content.stats" :key="stat.label">
+              <strong>{{ stat.value }}</strong>
+              <span>{{ stat.label }}</span>
+            </li>
+          </ul>
+        </Transition>
       </div>
 
-      <!-- Columna mockup -->
-      <figure class="hero-figure">
-        <img :src="cellDemo" alt="App de Zapp en un celular" class="hero-phone" />
-      </figure>
-    </div>
-
-    <!-- Banda de métricas -->
-    <div class="stats-band">
-      <div class="stats-trama" :style="{ backgroundImage: `url(${trama})` }"></div>
-      <div class="container stats-band-inner">
-        <div class="stat">
-          <strong>+30.000</strong>
-          <span>usuarios activos</span>
-        </div>
-        <div class="stat">
-          <strong>+3.000</strong>
-          <span>profesionales verificados</span>
-        </div>
-        <div class="stat">
-          <strong>+300.000</strong>
-          <span>descargas de la aplicación</span>
-        </div>
-        <div class="stat">
-          <strong>-24hs</strong>
-          <span>tiempo de respuesta promedio</span>
-        </div>
+      <!-- Columna celular -->
+      <div class="hero-visual">
+        <Transition name="fade" mode="out-in">
+          <div :key="audience" class="hero-phone-wrap">
+            <PhoneMockup :screen="content.screen" :alt="content.screenAlt" />
+            <div
+              v-for="(badge, i) in content.badges"
+              :key="badge.title"
+              class="hero-badge"
+              :class="`badge-${i + 1}`"
+              aria-hidden="true"
+            >
+              <span class="badge-icon" :class="`tone-${badge.tone}`">
+                <AppIcon :name="badge.icon" :size="18" />
+              </span>
+              <span class="badge-text">
+                <strong>{{ badge.title }}</strong>
+                <span>{{ badge.text }}</span>
+              </span>
+            </div>
+          </div>
+        </Transition>
       </div>
     </div>
   </section>
 </template>
 
 <script setup>
-import cellDemo from '../assets/imgs/header/cell-demo.png'
-import appStore from '../assets/imgs/header/app-store.png'
-import googlePlay from '../assets/imgs/header/google-play.png'
-import trama from '../assets/imgs/trama/trama.svg'
+import AudienceToggle from './AudienceToggle.vue'
+import StoreButtons from './StoreButtons.vue'
+import PhoneMockup from './PhoneMockup.vue'
+import AppIcon from './AppIcon.vue'
+import { useContent } from '../composables/useContent'
+import { isExternal } from '../config'
+
+const { audience, content } = useContent('hero')
+
+const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'noopener' } : {})
 </script>
 
 <style scoped>
 .hero {
+  position: relative;
   width: 100%;
-  padding-top: 56px;
+  overflow: hidden;
+  /* Manchas suaves de fondo tal cual Figma: azul arriba a la derecha y
+     terracota abajo a la izquierda, al 12% (con los colores de la app) */
+  background:
+    radial-gradient(circle 270px at calc(100% - 100px) 130px, rgba(55, 91, 139, 0.12), rgba(55, 91, 139, 0)),
+    radial-gradient(circle 200px at 50px 83%, rgba(216, 125, 74, 0.12), rgba(216, 125, 74, 0)),
+    var(--crema);
 }
 
 .hero-inner {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 440px;
   align-items: center;
-  justify-content: space-between;
   gap: 3rem;
-  padding-bottom: 80px;
+  padding-top: 56px;
+  padding-bottom: 72px;
 }
 
 /* ---- Texto ---- */
 .hero-text {
-  flex: 1 1 0;
-  max-width: 560px;
+  max-width: 580px;
 }
 
-.badge-marketplace {
+.hero-toggle {
+  display: none;
+}
+
+/* Colores del cartel tal cual el diseño de Figma */
+.hero-chip {
   display: inline-block;
-  background: var(--badge-bg);
-  color: var(--badge-text);
-  font-weight: 700;
-  font-size: 0.78rem;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
-  padding: 0.5rem 1.1rem;
-  border-radius: 999px;
-  margin-bottom: 1.6rem;
+  background: #F6E7D9;
+  border: 1px solid #ECCFB6;
+  color: #B96A3C;
+  font-weight: 600;
+  font-size: 0.875rem;
+  padding: 0.4rem 1rem;
+  border-radius: 9999px;
+  margin-bottom: 1.25rem;
 }
 
 .hero-title {
-  font-size: clamp(2.4rem, 4.6vw, 4rem);
-  color: var(--navy-deep);
-  margin-bottom: 1.4rem;
-  width: 90%;
+  font-size: clamp(2.25rem, 2.125rem + 0.94vw, 3.25rem);
+  line-height: 1.12;
+  margin-bottom: 1.25rem;
 }
 
 .hero-title .accent {
-  color: var(--navy);
+  color: var(--azul);
 }
 
 .hero-desc {
-  font-size: 1.02rem;
-  color: var(--text);
-  max-width: 460px;
-  margin-bottom: 2rem;
-}
-
-.hero-desc strong {
-  color: var(--navy-deep);
-  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.65;
+  max-width: 520px;
+  margin-bottom: 1.75rem;
 }
 
 /* ---- Acciones ---- */
 .hero-actions {
   display: flex;
-  align-items: center;
   flex-wrap: wrap;
-  gap: 0.65rem;
-  margin-bottom: 2.6rem;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
 }
 
-/* Los 3 botones comparten la misma altura para alinearse en un renglón */
-.hero-actions .btn-primary {
-  height: 46px;
-  padding: 0 1.15rem;
-  font-size: 0.9rem;
+.hero-stores {
+  margin-bottom: 2.25rem;
 }
 
-.store-btn {
-  display: inline-flex;
-  transition: transform 0.2s ease;
-}
-
-.store-btn:hover {
-  transform: translateY(-2px);
-}
-
-.store-btn img {
-  height: 46px;
-  width: auto;
-}
-
-/* ---- Stats del hero ---- */
+/* ---- Números chicos ---- */
 .hero-stats {
   display: flex;
-  gap: 2.6rem;
+  flex-wrap: wrap;
+  gap: 1rem 2.5rem;
 }
 
 .hero-stats li {
@@ -179,121 +162,172 @@ import trama from '../assets/imgs/trama/trama.svg'
 
 .hero-stats strong {
   font-family: var(--font-title);
-  font-size: 1.7rem;
-  color: var(--navy);
+  font-size: 1.75rem;
   line-height: 1.1;
+  color: var(--azul);
 }
 
 .hero-stats span {
-  font-size: 0.85rem;
-  color: var(--muted);
+  font-size: 0.875rem;
 }
 
-/* ---- Mockup ---- */
-.hero-figure {
-  flex: 0 0 auto;
+/* ---- Celular ---- */
+.hero-visual {
   display: flex;
-  justify-content: center;
+  justify-content: flex-start;
+  padding-left: 24px;
 }
 
-.hero-phone {
-  width: 100%;
-  max-width: 420px;
-  filter: drop-shadow(0 24px 48px rgba(44, 58, 77, 0.22));
-}
-
-/* ============================================================
-   Banda de métricas (full-bleed navy + trama)
-   ============================================================ */
-.stats-band {
+.hero-phone-wrap {
   position: relative;
-  width: 100%;
-  background: var(--navy);
-  overflow: hidden;
 }
 
-.stats-trama {
+/* Carteles flotantes: casi todo afuera del celular para no tapar la pantalla */
+.hero-badge {
   position: absolute;
-  inset: 0;
-  background-repeat: repeat;
-  background-size: 520px auto;
-  opacity: 0.1;
-  pointer-events: none;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem 0.6rem 0.65rem;
+  border-radius: var(--radio-chico);
+  background: var(--blanco);
+  box-shadow: var(--sombra-flotante);
+  white-space: nowrap;
+  animation: flotar 6s ease-in-out infinite;
 }
 
-.stats-band-inner {
-  position: relative;
-  z-index: 1;
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  padding-top: 40px;
-  padding-bottom: 40px;
+/* --solape = cuánto entra el cartel sobre el celular (menos espacio, más solape) */
+.hero-phone-wrap {
+  --solape: 16px;
 }
 
-.stat {
+.badge-1 {
+  top: 64px;
+  right: calc(100% - var(--solape));
+}
+
+.badge-2 {
+  bottom: 120px;
+  left: calc(100% - var(--solape));
+  animation-delay: -3s;
+}
+
+.badge-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  color: var(--blanco);
+  flex-shrink: 0;
+}
+
+.tone-azul { background: var(--azul); }
+.tone-terracota { background: var(--terracota-dark); }
+
+.badge-text {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 0.25rem;
+  line-height: 1.25;
 }
 
-.stat strong {
-  font-family: var(--font-title);
-  font-size: 1.9rem;
-  color: #fff;
-  line-height: 1.1;
-}
-
-.stat span {
+.badge-text strong {
   font-size: 0.9rem;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--dark);
+}
+
+.badge-text span {
+  font-size: 0.78rem;
+}
+
+@keyframes flotar {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 /* ============================================================
    Responsive
    ============================================================ */
-@media (max-width: 980px) {
+/* En pantallas anchas sobra lugar a la derecha: el celular va centrado en su
+   columna para alejarlo del título */
+@media (min-width: 1400px) {
+  .hero-visual {
+    justify-content: center;
+    padding-left: 0;
+  }
+}
+
+@media (max-width: 1279px) {
+  .hero-phone-wrap { --solape: 68px; }
+}
+
+@media (max-width: 1100px) {
   .hero-inner {
-    flex-direction: column;
+    grid-template-columns: minmax(0, 1fr) 360px;
+  }
+  .hero-visual {
+    justify-content: center;
+    padding-left: 0;
+  }
+  .hero-phone-wrap { --solape: 108px; }
+  .hero-badge { padding: 0.5rem 0.75rem 0.5rem 0.55rem; }
+  .badge-text strong { font-size: 0.82rem; }
+  .badge-text span { font-size: 0.72rem; }
+}
+
+@media (max-width: 960px) {
+  .hero-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
     text-align: center;
-    gap: 2.5rem;
+    gap: 3rem;
+    padding-top: 32px;
     padding-bottom: 64px;
   }
   .hero-text {
     max-width: 620px;
   }
+  .hero-toggle {
+    display: inline-flex;
+    margin-bottom: 1.5rem;
+  }
+  .hero-phone-wrap { --solape: 16px; }
   .hero-desc {
-    max-width: 100%;
+    margin-left: auto;
+    margin-right: auto;
   }
   .hero-actions,
-  .hero-stats {
+  .hero-stats,
+  .hero-stores {
     justify-content: center;
   }
-  .hero-phone {
-    max-width: 340px;
-  }
 }
 
-@media (max-width: 720px) {
-  .stats-band-inner {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1.75rem 1rem;
-  }
+@media (max-width: 700px) {
+  .hero-phone-wrap { --solape: 58px; }
 }
 
-@media (max-width: 480px) {
+@media (max-width: 560px) {
+  .hero-actions .btn {
+    flex: 1 1 100%;
+  }
   .hero-stats {
-    gap: 1.5rem;
+    gap: 1rem 1.5rem;
   }
   .hero-stats strong {
-    font-size: 1.4rem;
+    font-size: 1.45rem;
   }
-  .hero-actions .btn-primary {
-    height: 44px;
+  /* En celulares no hay lugar a los costados: sin carteles, la pantalla se ve entera */
+  .hero-badge {
+    display: none;
   }
-  .store-btn img {
-    height: 44px;
+}
+
+@media (max-width: 380px) {
+  .hero-toggle button {
+    padding: 0.4rem 0.7rem;
+    font-size: 0.8rem;
   }
 }
 </style>

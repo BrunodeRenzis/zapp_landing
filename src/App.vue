@@ -3,8 +3,9 @@
     <NavBar />
     <main>
       <HeroSection />
-      <CategoriesSection />
+      <StatsBand />
       <HowItWorksSection />
+      <CategoriesSection />
       <GuaranteesSection />
       <TestimonialSection />
       <CTASection />
@@ -16,8 +17,9 @@
 <script setup>
 import NavBar from './components/NavBar.vue'
 import HeroSection from './components/HeroSection.vue'
-import CategoriesSection from './components/CategoriesSection.vue'
+import StatsBand from './components/StatsBand.vue'
 import HowItWorksSection from './components/HowItWorksSection.vue'
+import CategoriesSection from './components/CategoriesSection.vue'
 import GuaranteesSection from './components/GuaranteesSection.vue'
 import TestimonialSection from './components/TestimonialSection.vue'
 import CTASection from './components/CTASection.vue'

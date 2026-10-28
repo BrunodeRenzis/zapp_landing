@@ -2,67 +2,59 @@
   <section id="como-funciona" class="section how">
     <div class="container">
       <span class="eyebrow">Cómo funciona</span>
-      <p class="section-subtitle how-subtitle">
-        De un problema a un profesional confiable en tres pasos,
-        sin llamados ni vueltas.
-      </p>
+      <Transition name="fade" mode="out-in">
+        <div :key="audience">
+          <h2 class="section-title">{{ content.title }}</h2>
+          <p class="section-subtitle">{{ content.subtitle }}</p>
 
-      <div class="how-grid">
-        <article v-for="step in steps" :key="step.number" class="step-card">
-          <span class="step-number" :class="step.variant">{{ step.number }}</span>
-          <h3 class="step-title">{{ step.title }}</h3>
-          <p class="step-desc">{{ step.desc }}</p>
-        </article>
-      </div>
+          <ol class="how-grid">
+            <li v-for="(step, i) in content.steps" :key="step.title" class="step-card">
+              <div class="step-head">
+                <span class="step-number" :class="`n-${i + 1}`" aria-hidden="true">{{ i + 1 }}</span>
+                <h3 class="step-title"><span class="sr-only">Paso {{ i + 1 }}: </span>{{ step.title }}</h3>
+              </div>
+              <p class="step-desc">{{ step.desc }}</p>
+            </li>
+          </ol>
+        </div>
+      </Transition>
     </div>
   </section>
 </template>
 
 <script setup>
-const steps = [
-  {
-    number: 1,
-    variant: 'is-navy',
-    title: 'Publicá tu trabajo',
-    desc: 'Contá tu inconveniente en un solo formulario. Sumá fotos y la urgencia.',
-  },
-  {
-    number: 2,
-    variant: 'is-orange',
-    title: 'Recibí presupuestos',
-    desc: 'Profesionales verificados de tu zona cotizan. Compará precio, distancia y reseñas.',
-  },
-  {
-    number: 3,
-    variant: 'is-yellow',
-    title: 'Elegí y coordiná',
-    desc: 'Elegí al que más te convenza, chateá y pagá seguro. El dinero se libera al terminar.',
-  },
-]
+import { useContent } from '../composables/useContent'
+
+const { audience, content } = useContent('how')
 </script>
 
 <style scoped>
-.how-subtitle {
-  margin-bottom: 3rem;
+/* Desde el menú: el título chico queda a --aire-ancla de la barra */
+.how {
+  scroll-margin-top: calc(var(--header-h) + var(--aire-ancla) - var(--pad));
 }
 
 .how-grid {
+  list-style: none;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
+  margin-top: 3rem;
 }
 
 .step-card {
-  background: #fff;
-  border: 2px solid #9b9b9b;
-  border-radius: 16px;
-  padding: 2rem 1.75rem;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  background: var(--blanco);
+  border: 1px solid var(--borde);
+  border-radius: var(--radio-card);
+  box-shadow: var(--sombra-card);
+  padding: 1.5rem 1.6rem 1.75rem;
 }
 
-.step-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 16px 36px rgba(44, 58, 77, 0.1);
+.step-head {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  margin-bottom: 0.9rem;
 }
 
 .step-number {
@@ -74,37 +66,29 @@ const steps = [
   border-radius: 12px;
   font-family: var(--font-title);
   font-weight: 700;
-  font-size: 1.15rem;
-  color: #fff;
-  margin-bottom: 1.25rem;
+  font-size: 1.2rem;
+  color: var(--blanco);
+  flex-shrink: 0;
 }
 
-.step-number.is-navy { background: var(--navy); }
-.step-number.is-orange { background: var(--orange); }
-.step-number.is-yellow {
-  background: #D9A32F;
-  color: var(--navy-deep);
-}
+.n-1 { background: var(--azul); }
+.n-2 { background: var(--terracota-dark); }
+.n-3 { background: var(--amarillo); color: var(--dark); }
 
 .step-title {
-  font-size: 1.25rem;
-  color: var(--navy-deep);
-  margin-bottom: 0.65rem;
+  font-size: 1.2rem;
 }
 
 .step-desc {
-  color: var(--text);
-  font-size: 0.95rem;
+  font-size: 0.975rem;
 }
 
-/* ============================================================
-   Responsive
-   ============================================================ */
-@media (max-width: 820px) {
+@media (max-width: 860px) {
   .how-grid {
     grid-template-columns: 1fr;
-    max-width: 460px;
-    margin: 0 auto;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
   }
 }
 </style>

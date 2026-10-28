@@ -1,5 +1,7 @@
 /* ============================================================
    Zapp landing · estilos globales y design tokens
+   Los colores son los mismos de la app (zapp-pwa/src/style.css)
+   para que la landing y la app se vean iguales.
    ============================================================ */
 
 *,
@@ -11,55 +13,67 @@
 }
 
 :root {
-  /* ---- Marca (paleta provista) ---- */
-  --navy: #3a5c8c;          /* azul marino header / acentos */
-  --navy-deep: #2c3a4d;     /* títulos y azul oscuro footer */
-  --footer-bg: #2c3a4d;
-  --orange: #c97c4c;        /* botón "Publicar un trabajo" */
-  --orange-hover: #b56c3f;
-  --yellow: #e0e02d;        /* borde de las cards */
+  /* ---- Paleta de la app ---- */
+  --crema: #F9EFE5;
+  --crema-dark: #EFE2D4;
+  --azul: #375B8B;
+  --azul-dark: #2B4870;
+  --azul-medio: #518394;
+  --azul-medio-dark: #3F6B7B;
+  --amarillo: #FEBD00;
+  --amarillo-dark: #E5A800;
+  --terracota: #D87D4A;
+  --terracota-dark: #C06A37;
+  --dark: #1E2A35;
+  --blanco: #FFFFFF;
 
-  /* badge "MARKETPLACE DE OFICIOS" */
-  --badge-bg: rgba(247, 138, 28, 0.4);   /* #f78a1c @ 40% */
-  --badge-text: rgba(239, 34, 29, 0.5);  /* #ef221d @ 50% */
+  /* ---- Usos ---- */
+  --texto: var(--azul-medio-dark);     /* párrafos (5:1 sobre crema) */
+  --borde: rgba(30, 42, 53, 0.1);
+  --sombra-card: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.08);
+  --sombra-flotante: 0 18px 40px rgba(30, 42, 53, 0.14);
 
-  /* ---- Neutros / soporte ---- */
-  --bg: #F9EFE5;
-  --cream: #fbf7f0;
-  --heading: #2c3a4d;
-  --text: #5b6675;
-  --muted: #8a93a3;
-  --border: #e8eaf0;
-
-  /* ---- Tipografía ---- */
-  --font-title: "Arvo", serif;
-  --font-text: "Montserrat", sans-serif;
+  /* ---- Tipografía (manual de marca) ---- */
+  --font-title: "Arvo", Georgia, serif;
+  --font-text: "Montserrat", "Segoe UI", sans-serif;
 
   /* ---- Layout ---- */
   --maxw: 1200px;
-  --header-h: 78px;
+  --header-h: 72px;
+  --radio-card: 24px;   /* igual a las tarjetas de la app */
+  --radio-chico: 16px;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 body {
   font-family: var(--font-text);
-  color: var(--text);
-  background: var(--bg);
+  color: var(--texto);
+  background: var(--crema);
   line-height: 1.6;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
-.app {
-  width: 100%;
-}
-
-img {
-  max-width: 100%;
+img,
+svg {
   display: block;
+  max-width: 100%;
 }
 
 a {
@@ -73,9 +87,15 @@ ul {
 
 h1, h2, h3, h4 {
   font-family: var(--font-title);
-  color: var(--heading);
+  color: var(--dark);
   line-height: 1.15;
   font-weight: 700;
+}
+
+:focus-visible {
+  outline: 3px solid var(--amarillo);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
 /* ---- Contenedor centrado ---- */
@@ -86,99 +106,154 @@ h1, h2, h3, h4 {
   padding: 0 24px;
 }
 
-/* ---- Bloque de sección ---- */
+/* ---- Bloque de sección ----
+   --pad: espacio arriba y abajo de cada sección.
+   --aire-ancla: espacio entre la barra de arriba y el título chico cuando se
+   llega a una sección desde el menú (las de fondo crema; las de color se
+   encuadran enteras). */
 .section {
+  --pad: 96px;
+  --aire-ancla: 48px;
   width: 100%;
-  padding: 88px 0;
-  scroll-margin-top: calc(var(--header-h) + 16px);
+  padding: var(--pad) 0;
+  scroll-margin-top: var(--header-h);
 }
 
-/* ---- Encabezados de sección ---- */
+/* ---- Encabezados de sección ----
+   El texto naranja va escrito normal (sin todo en mayúsculas, como pide el
+   manual) y a 19px en negrita: a ese tamaño el terracota oscuro se lee bien
+   sobre crema. */
 .eyebrow {
   display: block;
   text-align: center;
-  font-family: var(--font-title);
+  font-family: var(--font-text);
   font-weight: 700;
-  font-size: 0.85rem;
-  letter-spacing: 0.06em;
-  color: var(--orange);
-  margin-bottom: 0.85rem;
+  font-size: 1.2rem;
+  line-height: 1.3;
+  color: var(--terracota-dark);
+  margin-bottom: 0.6rem;
 }
 
 .section-title {
   text-align: center;
-  font-size: 2.6rem;
-  color: var(--heading);
+  font-size: clamp(1.75rem, 1.2rem + 1.5vw, 2.5rem);
 }
 
 .section-subtitle {
   text-align: center;
   max-width: 640px;
   margin: 1rem auto 0;
-  color: var(--text);
-  font-size: 1.05rem;
+  font-size: 1.0625rem;
 }
 
-/* ---- Botones ---- */
+/* ---- Botones (píldora, como en la app) ---- */
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 0.55rem;
+  gap: 0.5rem;
+  min-height: 48px;
   font-family: var(--font-text);
   font-weight: 600;
-  font-size: 0.95rem;
-  border: none;
-  border-radius: 12px;
-  padding: 0.85rem 1.6rem;
+  font-size: 1rem;
+  line-height: 1.2;
+  border: 2px solid transparent;
+  border-radius: 9999px;
+  padding: 0.75rem 1.6rem;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.2s ease, color 0.2s ease;
   white-space: nowrap;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
 }
 
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Acción principal: azul (misma regla que la app) */
 .btn-primary {
-  background-color: var(--orange);
-  color: #fff;
+  background: var(--azul);
+  color: var(--blanco);
 }
 
 .btn-primary:hover {
-  background-color: var(--orange-hover);
-  transform: translateY(-2px);
+  background: var(--azul-dark);
 }
 
+/* Secundaria: contorno azul */
+.btn-outline {
+  background: var(--blanco);
+  border-color: var(--azul);
+  color: var(--azul);
+}
+
+.btn-outline:hover {
+  background: #F3F6FA;
+}
+
+/* Sobre fondos azules */
 .btn-light {
-  background-color: var(--cream);
-  color: var(--navy-deep);
+  background: var(--blanco);
+  color: var(--azul);
 }
 
 .btn-light:hover {
-  background-color: #fff;
-  transform: translateY(-2px);
+  background: var(--crema);
+}
+
+/* ---- Cambio de público: el contenido se funde al cambiar ---- */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fade-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+
+.fade-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+
+/* Solo para lectores de pantalla */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* ============================================================
-   Responsive: escalado de tipografía de secciones
+   Responsive
    ============================================================ */
 @media (max-width: 1024px) {
   .section {
-    padding: 72px 0;
-  }
-  .section-title {
-    font-size: 2.1rem;
+    --pad: 80px;
   }
 }
 
 @media (max-width: 640px) {
   .section {
-    padding: 56px 0;
+    --pad: 64px;
+    --aire-ancla: 32px;
   }
   .container {
-    padding: 0 18px;
+    padding: 0 16px;
   }
-  .section-title {
-    font-size: 1.7rem;
+  .eyebrow {
+    font-size: 1.05rem;
   }
   .section-subtitle {
-    font-size: 0.98rem;
+    font-size: 1rem;
   }
 }
