@@ -6,6 +6,7 @@ import { LINKS } from './config'
 import PantallaClienteVue from './components/pantallas/PantallaCliente.vue'
 import PantallaProfesionalVue from './components/pantallas/PantallaProfesional.vue'
 import fotoLaura from './assets/imgs/calificacion/laura.jpg'
+import fotoJuan from './assets/imgs/calificacion/juan.jpg'
 
 // Pantallas del celular (componentes, no se vuelven reactivos)
 const PantallaCliente = markRaw(PantallaClienteVue)
@@ -61,7 +62,7 @@ export const CONTENT = {
 
     testimonial: {
       quote: 'Publiqué a la mañana y para el mediodía tenía tres presupuestos. El plomero llegó el mismo día y pagué tranquila desde la app.',
-      name: 'Laura M.',
+      name: 'Laura Méndez',
       meta: 'Cliente · Caballito, CABA',
       photo: fotoLaura,
     },
@@ -83,8 +84,8 @@ export const CONTENT = {
       primary: { label: 'Crear mi perfil gratis', href: LINKS.registro },
       secondary: { label: 'Ver cómo funciona', href: '#como-funciona' },
       stats: [
-        { value: '$ 0', label: 'para empezar' },
-        { value: '10%', label: 'de comisión, al cobrar' },
+        { value: 'Gratis', label: 'para empezar', palabra: true },
+        { value: '10%', label: 'de comisión' },
         { value: '100%', label: 'cobro asegurado' },
       ],
       screen: PantallaProfesional,
@@ -122,9 +123,9 @@ export const CONTENT = {
 
     testimonial: {
       quote: 'Antes dependía del boca a boca. Ahora me llegan pedidos de la zona todas las semanas y cobro sin tener que perseguir a nadie.',
-      name: 'Juan P.',
+      name: 'Juan Pérez',
       meta: 'Plomero · Caballito, CABA',
-      photo: null,
+      photo: fotoJuan,
     },
 
     cta: {

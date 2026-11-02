@@ -28,7 +28,7 @@
         <Transition name="fade" mode="out-in">
           <ul :key="audience" class="hero-stats">
             <li v-for="stat in content.stats" :key="stat.label">
-              <strong>{{ stat.value }}</strong>
+              <strong :class="{ 'stat-palabra': stat.palabra }">{{ stat.value }}</strong>
               <span>{{ stat.label }}</span>
             </li>
           </ul>
@@ -150,8 +150,10 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
 
 /* ---- Números chicos ---- */
 .hero-stats {
+  --tam-dato: 1.75rem;
   display: flex;
   flex-wrap: wrap;
+  align-items: flex-end;
   gap: 1rem 2.5rem;
 }
 
@@ -162,9 +164,14 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
 
 .hero-stats strong {
   font-family: var(--font-title);
-  font-size: 1.75rem;
+  font-size: var(--tam-dato);
   line-height: 1.1;
   color: var(--azul);
+}
+
+/* Una palabra pesa más que un número al mismo tamaño */
+.hero-stats strong.stat-palabra {
+  font-size: calc(var(--tam-dato) * 0.8);
 }
 
 .hero-stats span {
@@ -313,10 +320,8 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
     flex: 1 1 100%;
   }
   .hero-stats {
-    gap: 1rem 1.5rem;
-  }
-  .hero-stats strong {
-    font-size: 1.45rem;
+    --tam-dato: 1.45rem;
+    gap: 1rem 1.25rem;
   }
   /* En celulares no hay lugar a los costados: sin carteles, la pantalla se ve entera */
   .hero-badge {

@@ -3,7 +3,7 @@
     <div class="container footer-top">
       <div class="footer-brand">
         <a href="#inicio" class="footer-logo" aria-label="Zapp, ir al inicio">
-          <BrandLogo :size="32" />
+          <BrandLogo :size="32" claro />
         </a>
         <p class="footer-desc">
           El marketplace de oficios que conecta a clientes con
