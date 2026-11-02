@@ -3,7 +3,7 @@
   <div class="pantalla">
     <div style="position: relative; width: 390px; height: 844px; display: flex; flex-direction: column; background: #F9EFE5; font-family: 'Montserrat', 'Segoe UI', sans-serif; color: #1E2A35; overflow: hidden">
       <header style="background: #375B8B; color: #FFFFFF; padding: 14px 16px; display: flex; align-items: center; justify-content: space-between">
-        <img :src="logo" alt="Zapp" style="width: 38px; height: 39px">
+        <img :src="logo" alt="Zapp" style="width: 34px; height: 39px">
         <div style="display: flex; align-items: center; gap: 10px">
           <span style="font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 9999px; background: rgba(255,255,255,.15)">Gratis</span>
           <button type="button" aria-label="Notificaciones" style="border: 0; background: transparent; color: #FFFFFF; padding: 0; display: flex">
