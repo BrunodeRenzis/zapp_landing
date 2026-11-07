@@ -11,8 +11,8 @@ const APP_URL = (import.meta.env.VITE_APP_URL || '').replace(/\/$/, '')
 const FALLBACK = '#descargar'
 
 export const LINKS = {
-  registro: APP_URL ? `${APP_URL}/register` : FALLBACK,
-  ingresar: APP_URL ? `${APP_URL}/login` : FALLBACK,
+  registro: APP_URL ? `${APP_URL}/auth/register` : FALLBACK,
+  ingresar: APP_URL ? `${APP_URL}/auth/login` : FALLBACK,
   instalar: APP_URL || FALLBACK,
   // APK de Android: es el archivo public/zapp.apk, que se sirve desde esta misma
   // página. Para publicar una versión nueva, reemplazá ese archivo.
