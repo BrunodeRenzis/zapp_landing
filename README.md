@@ -1,0 +1,51 @@
+# Zapp · Landing
+
+Página de presentación de Zapp, el marketplace de oficios: muestra cómo funciona la app para
+clientes y para profesionales, y lleva a registrarse o a descargarla.
+
+Hecha con Vue 3 y Vite. Los estilos son propios (sin librerías) y usan los mismos colores y
+tipografías que la app.
+
+## Cómo correrla
+
+Requiere Node 18 o más nuevo.
+
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # arma la página en dist/
+npm run preview   # sirve lo armado en dist/
+```
+
+## Variables de entorno
+
+Van en un archivo `.env.local` (no se sube al repo) o en la configuración del hosting.
+
+| Variable | Para qué |
+|---|---|
+| `VITE_APP_URL` | Dirección de la app (PWA). "Publicar trabajo", "Crear mi perfil", "Ingresar a la app" y el botón de iPhone llevan ahí. Sin ella, esos botones bajan a la zona de descarga de la landing. |
+| `VITE_SITE_URL` | Opcional. Dirección pública de la landing, para la vista previa al compartir el link (WhatsApp, redes). En Vercel no hace falta: se toma sola. |
+
+## Dónde está cada cosa
+
+- `src/content.js`: todos los textos de la página, para clientes y para profesionales (incluye los números y los rubros).
+- `src/config.js`: los links a la app y al APK.
+- `src/components/`: una sección por archivo (`NavBar`, `HeroSection`, `HowItWorksSection`…).
+  En `pantallas/` está la pantalla de la app que se ve dentro del celular del inicio.
+- `src/style.css`: colores, tipografías y estilos generales.
+- `public/`: el ícono de la pestaña, la imagen para compartir (`og-image.png`, 1200 × 630) y el APK de Android.
+
+## Clientes y profesionales
+
+Arriba se elige "Para clientes" o "Para profesionales" y cambia el contenido de toda la página.
+La versión para profesionales tiene su propio link: `?para=profesionales`.
+
+## Actualizar el APK de Android
+
+Reemplazar `public/zapp.apk` por la versión nueva, con el mismo nombre, y publicar. El botón
+"Descargá el APK para Android" descarga ese archivo.
+
+## Publicación
+
+Vercel la publica desde este repositorio de GitHub y la arma con `npm run build`. En su
+configuración tiene que estar `VITE_APP_URL` con la dirección de la app.

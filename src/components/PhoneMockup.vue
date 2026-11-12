@@ -34,6 +34,8 @@ defineProps({
 
 .phone-screen {
   width: var(--ancho-pantalla);
+  /* En celular el hero va centrado: la pantalla de la app sigue alineada como en la app */
+  text-align: left;
   height: calc(844px * var(--escala));
   overflow: hidden;
   border-radius: 36px;

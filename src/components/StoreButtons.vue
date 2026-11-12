@@ -29,16 +29,25 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
 </script>
 
 <style scoped>
+/* Columnas iguales: los dos botones toman el ancho del más largo */
 .store-buttons {
-  display: flex;
-  flex-wrap: wrap;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
   gap: 0.75rem;
+}
+
+@media (max-width: 560px) {
+  .store-buttons {
+    grid-auto-flow: row;
+  }
 }
 
 /* Píldora, como el resto de los botones (y como en la app) */
 .store-btn {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 0.6rem;
   min-height: 52px;
   padding: 0.45rem 1.4rem 0.45rem 1.1rem;

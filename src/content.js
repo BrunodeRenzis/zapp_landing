@@ -137,10 +137,11 @@ export const CONTENT = {
 }
 
 // Iguales para los dos públicos
+// Números de la franja azul: coherentes con los de arriba (+50.000 trabajos, 4.8 de calificación)
 export const STATS = [
   { value: '+30.000', label: 'usuarios activos' },
   { value: '+3.000', label: 'profesionales verificados' },
-  { value: '+300.000', label: 'descargas de la aplicación' },
+  { value: '+45.000', label: 'descargas de la aplicación' },
   { value: '24 hs', label: 'tiempo medio de respuesta' },
 ]
 
