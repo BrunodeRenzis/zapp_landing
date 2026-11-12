@@ -9,7 +9,7 @@
           <button type="button" aria-label="Notificaciones" style="border: 0; background: transparent; color: #FFFFFF; padding: 0; display: flex">
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"></path><path d="M13.73 21a2 2 0 0 1-3.46 0"></path></svg>
           </button>
-          <span style="width: 32px; height: 32px; border-radius: 9999px; background: #D87D4A; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700">L</span>
+          <img :src="fotoLaura" alt="" style="width: 32px; height: 32px; border-radius: 9999px; object-fit: cover; display: block">
         </div>
       </div>
       <div style="flex-grow: 1; min-height: 0; overflow: hidden; padding: 16px">
@@ -30,7 +30,7 @@
               <span style="flex-shrink: 0; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 9999px; background: rgba(254,189,0,.3); color: #1E2A35; white-space: nowrap">Para confirmar</span>
             </div>
             <div style="display: flex; align-items: center; gap: 12px">
-              <span style="width: 36px; height: 36px; border-radius: 9999px; background: rgba(216,125,74,.15); color: #D87D4A; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0">J</span>
+              <img :src="fotoJuan" alt="" style="width: 36px; height: 36px; border-radius: 9999px; object-fit: cover; display: block; flex-shrink: 0">
               <div style="flex-grow: 1; min-width: 0">
                 <p style="margin: 0; font-size: 14px; font-weight: 600; color: #1E2A35">Juan Pérez</p>
                 <p style="margin: 0; font-size: 12px; color: #518394"><span style="color: #FEBD00"><svg aria-hidden="true" width="1em" height="1em" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: inline-block; vertical-align: -0.125em"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.123 2.123 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.123 2.123 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.122 2.122 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.122 2.122 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.122 2.122 0 0 0 1.597-1.16z"></path></svg></span> 4.8 · Profesional</p>
@@ -80,7 +80,7 @@
               <span style="flex-shrink: 0; font-size: 11px; font-weight: 600; padding: 4px 10px; border-radius: 9999px; background: rgba(55,91,139,.1); color: #375B8B; white-space: nowrap">En proceso</span>
             </div>
             <div style="display: flex; align-items: center; gap: 12px">
-              <span style="width: 36px; height: 36px; border-radius: 9999px; background: rgba(216,125,74,.15); color: #D87D4A; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; flex-shrink: 0">R</span>
+              <img :src="fotoRoberto" alt="" style="width: 36px; height: 36px; border-radius: 9999px; object-fit: cover; display: block; flex-shrink: 0">
               <div style="flex-grow: 1; min-width: 0">
                 <p style="margin: 0; font-size: 14px; font-weight: 600; color: #1E2A35">Roberto Fernández</p>
                 <p style="margin: 0; font-size: 12px; color: #518394">Profesional</p>
@@ -147,6 +147,11 @@
 
 <script setup>
 import logo from '../../assets/imgs/logo/logo-zapp.svg'
+// Fotos de las personas de ejemplo: Laura (clienta, también en el testimonio), Juan (plomero)
+// y Roberto (carpintero)
+import fotoLaura from '../../assets/imgs/personas/laura.jpg'
+import fotoJuan from '../../assets/imgs/personas/juan.jpg'
+import fotoRoberto from '../../assets/imgs/personas/roberto.jpg'
 </script>
 
 <style scoped>

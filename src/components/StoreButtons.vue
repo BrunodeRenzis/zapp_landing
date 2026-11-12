@@ -1,6 +1,6 @@
 <template>
   <div class="store-buttons">
-    <a :href="LINKS.instalar" class="store-btn" v-bind="externalAttrs(LINKS.instalar)">
+    <a :href="LINKS.instalar" class="store-btn store-btn-apple" v-bind="externalAttrs(LINKS.instalar)">
       <svg aria-hidden="true" viewBox="0 0 384 512" class="store-icon"><path fill="currentColor" :d="APPLE" /></svg>
       <span class="store-text">
         <span class="store-small">Descargala en</span>
@@ -55,6 +55,12 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   background: var(--dark);
   color: var(--blanco);
   transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+/* Su contenido es más corto que el de Android: centrado se veía corrido a la derecha */
+.store-btn-apple {
+  justify-content: flex-start;
+  padding-left: 1.6rem;
 }
 
 .store-btn:hover {

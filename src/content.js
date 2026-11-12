@@ -5,8 +5,8 @@ import { markRaw } from 'vue'
 import { LINKS } from './config'
 import PantallaClienteVue from './components/pantallas/PantallaCliente.vue'
 import PantallaProfesionalVue from './components/pantallas/PantallaProfesional.vue'
-import fotoLaura from './assets/imgs/calificacion/laura.jpg'
-import fotoJuan from './assets/imgs/calificacion/juan.jpg'
+import fotoLaura from './assets/imgs/personas/laura.jpg'
+import fotoJuan from './assets/imgs/personas/juan.jpg'
 
 // Pantallas del celular (componentes, no se vuelven reactivos)
 const PantallaCliente = markRaw(PantallaClienteVue)

@@ -26,7 +26,7 @@ import { STATS } from '../content'
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('../assets/imgs/trama/hex.png');
+  background-image: url('../assets/imgs/fondos/hex.png');
   background-size: 32px 44px;
   opacity: 0.1;
   pointer-events: none;

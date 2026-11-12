@@ -33,7 +33,9 @@ Van en un archivo `.env.local` (no se sube al repo) o en la configuración del h
 - `src/components/`: una sección por archivo (`NavBar`, `HeroSection`, `HowItWorksSection`…).
   En `pantallas/` está la pantalla de la app que se ve dentro del celular del inicio.
 - `src/style.css`: colores, tipografías y estilos generales.
-- `public/`: el ícono de la pestaña, la imagen para compartir (`og-image.png`, 1200 × 630) y el APK de Android.
+- `src/assets/imgs/`: imágenes que usa el código, ordenadas por uso (`logo/`, `fondos/`, `personas/`: las fotos del testimonio y de la pantalla del celular).
+  El ícono de la pestaña es `logo/logo-zapp.svg`.
+- `public/`: archivos que se publican con nombre fijo: la imagen para compartir (`og-image.png`, 1200 × 630) y el APK de Android.
 
 ## Clientes y profesionales
 
