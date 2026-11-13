@@ -54,3 +54,8 @@ Reemplazar `public/zapp.apk` por la versión nueva, con el mismo nombre, y publi
 
 Vercel la publica desde este repositorio de GitHub y la arma con `npm run build`. En su
 configuración tiene que estar `VITE_APP_URL` con la dirección de la app.
+
+## Créditos
+
+- Íconos: trazos basados en [Lucide](https://lucide.dev) (licencia ISC), los mismos que usa la app.
+- Logo de Apple del botón de descarga: [Font Awesome Free](https://fontawesome.com) 6.5.1 (licencia CC BY 4.0).

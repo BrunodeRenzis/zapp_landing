@@ -32,14 +32,10 @@ const { audience, content } = useContent('guarantees')
 </script>
 
 <style scoped>
-/* Trama tal cual el diseño de Figma (las formas claras, en vectores) sobre el
-   azul de la app */
 .guarantees {
   background: url('../assets/imgs/fondos/garantias-trama.svg') center / cover no-repeat, var(--azul);
 }
 
-/* Naranja como los otros títulos chicos, en una versión más clara del
-   terracota para que se lea sobre el azul (3,4:1 a 19px en negrita) */
 .guarantees-eyebrow {
   color: #F2A36F;
 }
@@ -91,9 +87,6 @@ const { audience, content } = useContent('guarantees')
   font-size: 0.95rem;
 }
 
-/* Pantallas chicas: tarjetas en columna y, en vez de la trama, puntos en
-   las esquinas (opción B elegida del manual de marca). La imagen de los puntos
-   toma el tamaño de la sección y ubica cada grupo desde su esquina. */
 @media (max-width: 780px) {
   .guarantees {
     background: url('../assets/imgs/fondos/garantias-puntos.svg') 0 0 / 100% 100% no-repeat, var(--azul);

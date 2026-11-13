@@ -5,18 +5,15 @@
         <BrandLogo :size="34" />
       </a>
 
-      <!-- Navegación desktop -->
       <nav class="main-nav" aria-label="Secciones">
         <a v-for="link in links" :key="link.href" :href="link.href">{{ link.label }}</a>
       </nav>
 
-      <!-- Acciones desktop -->
       <div class="header-actions">
         <AudienceToggle variant="dark" />
         <a :href="content.href" class="header-cta" v-bind="externalAttrs(content.href)">{{ content.cta }}</a>
       </div>
 
-      <!-- Botón hamburguesa (mobile) -->
       <button
         type="button"
         class="hamburger"
@@ -30,7 +27,6 @@
       </button>
     </div>
 
-    <!-- Panel mobile -->
     <div id="menu-mobile" class="mobile-panel" :class="{ open: isMenuOpen }" :inert="!isMenuOpen">
       <nav class="mobile-nav" aria-label="Secciones">
         <a v-for="link in links" :key="link.href" :href="link.href" @click="closeMenu">{{ link.label }}</a>
@@ -49,7 +45,6 @@ import { isExternal } from '../config'
 
 const { content } = useContent('header')
 
-// "Rubros" en vez de "Categorías", como en la app
 const links = [
   { href: '#como-funciona', label: 'Cómo funciona' },
   { href: '#rubros', label: 'Rubros' },
@@ -128,7 +123,6 @@ onUnmounted(() => {
   gap: 0.85rem;
 }
 
-/* Sobre la barra azul el botón va en amarillo (como la pestaña activa de la app) */
 .header-cta {
   display: inline-flex;
   align-items: center;
@@ -149,7 +143,6 @@ onUnmounted(() => {
   transform: translateY(-1px);
 }
 
-/* ---- Hamburguesa ---- */
 .hamburger {
   display: none;
   flex-direction: column;
@@ -177,10 +170,6 @@ onUnmounted(() => {
 .hamburger.open span:nth-child(2) { opacity: 0; }
 .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
 
-/* ---- Panel mobile ----
-   Se despliega por encima del contenido (no lo empuja): si lo empujara, al
-   tocar una sección el contenido subiría mientras el menú se cierra y el
-   principio de la sección quedaría tapado por la barra. */
 .mobile-panel {
   display: none;
   position: absolute;
@@ -221,9 +210,6 @@ onUnmounted(() => {
   min-height: 48px;
 }
 
-/* ============================================================
-   Responsive
-   ============================================================ */
 @media (max-width: 1100px) {
   .header-inner {
     gap: 1.5rem;

@@ -1,5 +1,4 @@
 <template>
-  <!-- Cliente · "En curso", copiada del diseño de la app -->
   <div class="pantalla">
     <div class="app-header">
       <img :src="logo" alt="Zapp" class="app-header-logo">
@@ -128,8 +127,6 @@
 <script setup>
 import AppIcon from '../AppIcon.vue'
 import logo from '../../assets/imgs/logo/logo-zapp.svg'
-// Fotos de las personas de ejemplo: Laura (clienta, también en el testimonio), Juan (plomero)
-// y Roberto (carpintero)
 import fotoLaura from '../../assets/imgs/personas/laura.jpg'
 import fotoJuan from '../../assets/imgs/personas/juan.jpg'
 import fotoRoberto from '../../assets/imgs/personas/roberto.jpg'

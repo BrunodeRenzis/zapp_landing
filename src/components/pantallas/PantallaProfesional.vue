@@ -1,5 +1,4 @@
 <template>
-  <!-- Profesional · "Inicio" sin el aviso de completar perfil, copiada del diseño de la app -->
   <div class="pantalla">
     <div class="app-header">
       <img :src="logo" alt="Zapp" class="app-header-logo">
@@ -143,8 +142,6 @@
 <script setup>
 import AppIcon from '../AppIcon.vue'
 import logo from '../../assets/imgs/logo/logo-zapp.svg'
-// Fotos de las personas de ejemplo: Juan (el plomero que usa la app, también en el testimonio)
-// y sus clientes Laura, Martín y Sofía. Carolina no tiene foto, como pasa en la app.
 import fotoLaura from '../../assets/imgs/personas/laura.jpg'
 import fotoJuan from '../../assets/imgs/personas/juan.jpg'
 import fotoMartin from '../../assets/imgs/personas/martin.jpg'

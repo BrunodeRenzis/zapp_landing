@@ -1,6 +1,3 @@
-// Textos de la landing según el público elegido arriba ("Para clientes" /
-// "Para profesionales"). Cada sección toma su parte de acá, así el cambio de
-// público y los textos viven en un solo lugar.
 import { markRaw } from 'vue'
 import { LINKS } from './config'
 import PantallaClienteVue from './components/pantallas/PantallaCliente.vue'
@@ -8,7 +5,6 @@ import PantallaProfesionalVue from './components/pantallas/PantallaProfesional.v
 import fotoLaura from './assets/imgs/personas/laura.jpg'
 import fotoJuan from './assets/imgs/personas/juan.jpg'
 
-// Pantallas del celular (componentes, no se vuelven reactivos)
 const PantallaCliente = markRaw(PantallaClienteVue)
 const PantallaProfesional = markRaw(PantallaProfesionalVue)
 
@@ -136,8 +132,6 @@ export const CONTENT = {
   },
 }
 
-// Iguales para los dos públicos
-// Números de la franja azul: coherentes con los de arriba (+50.000 trabajos, 4.8 de calificación)
 export const STATS = [
   { value: '+30.000', label: 'usuarios activos' },
   { value: '+3.000', label: 'profesionales verificados' },

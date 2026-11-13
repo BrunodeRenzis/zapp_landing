@@ -16,8 +16,6 @@
 <script setup>
 import { useAudience } from '../composables/useAudience'
 
-// variant: 'dark' = sobre la barra azul · 'light' = sobre fondo claro
-// (igual al selector de pestañas de la app)
 defineProps({
   variant: { type: String, default: 'dark' },
 })
@@ -52,7 +50,6 @@ const options = [
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-/* Sobre la barra azul */
 .on-dark {
   background: rgba(255, 255, 255, 0.14);
 }
@@ -70,7 +67,6 @@ const options = [
   color: var(--azul);
 }
 
-/* Sobre fondo claro */
 .on-light {
   background: var(--blanco);
   border: 1px solid rgba(81, 131, 148, 0.15);

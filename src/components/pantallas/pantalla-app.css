@@ -1,10 +1,3 @@
-/* ============================================================
-   Pantallas de la app que se ven dentro del celular del inicio
-   (PantallaCliente y PantallaProfesional). Copian el diseño de la
-   app a su tamaño real (390 × 844); PhoneMockup las achica.
-   Los colores son los de la paleta de style.css.
-   ============================================================ */
-
 .pantalla {
   position: relative;
   width: 390px;
@@ -15,7 +8,6 @@
   background: var(--crema);
   font-family: var(--font-text);
   color: var(--dark);
-  /* La landing usa 1.6 para sus párrafos; adentro va el de la app */
   line-height: normal;
 }
 
@@ -27,7 +19,6 @@
   white-space: nowrap;
 }
 
-/* ---- Barra de arriba ---- */
 .app-header {
   display: flex;
   align-items: center;
@@ -70,7 +61,6 @@
   object-fit: cover;
 }
 
-/* ---- Contenido ---- */
 .app-contenido {
   flex-grow: 1;
   min-height: 0;
@@ -78,7 +68,6 @@
   padding: 16px;
 }
 
-/* Pestañas "En proceso / Finalizados" (cliente) */
 .pestanas {
   display: flex;
   gap: 4px;
@@ -121,7 +110,6 @@
   background: rgba(255, 255, 255, 0.2);
 }
 
-/* Solicitudes directas (profesional) */
 .directas {
   margin-bottom: 20px;
 }
@@ -136,7 +124,6 @@
   color: var(--terracota);
 }
 
-/* Filtros del inicio (profesional) */
 .filtros {
   display: flex;
   align-items: center;
@@ -179,7 +166,6 @@
   font-weight: 600;
 }
 
-/* ---- Tarjetas de trabajos ---- */
 .tarjetas {
   display: flex;
   flex-direction: column;
@@ -214,7 +200,6 @@
   background: rgba(55, 91, 139, 0.1);
 }
 
-/* Bloque de texto que ocupa el espacio que sobra en una fila */
 .relleno {
   flex-grow: 1;
   min-width: 0;
@@ -234,7 +219,6 @@
   color: var(--azul-medio);
 }
 
-/* Urgencia del trabajo, dentro del detalle */
 .urgencia {
   font-weight: 600;
   white-space: nowrap;
@@ -244,7 +228,6 @@
 .urgencia-semana { color: #D97706; }
 .urgencia-sin-apuro { color: #16A34A; }
 
-/* Estado del trabajo, arriba a la derecha */
 .estado {
   flex-shrink: 0;
   padding: 4px 10px;
@@ -259,7 +242,6 @@
 .estado-terracota { background: rgba(216, 125, 74, 0.1); color: var(--terracota); }
 .estado-gris { background: rgba(81, 131, 148, 0.1); color: var(--azul-medio-dark); }
 
-/* Persona de la tarjeta (profesional o cliente) */
 .persona {
   display: flex;
   align-items: center;
@@ -274,7 +256,6 @@
   object-fit: cover;
 }
 
-/* Sin foto: la inicial, como en la app */
 .avatar-inicial {
   display: flex;
   align-items: center;
@@ -296,7 +277,6 @@
   color: var(--azul-medio);
 }
 
-/* Estrella de la calificación, del alto del texto */
 .estrella {
   display: inline-block;
   width: 1em;
@@ -323,7 +303,6 @@
   color: var(--azul-medio);
 }
 
-/* Barra de pasos del trabajo */
 .progreso {
   display: flex;
   gap: 4px;
@@ -346,7 +325,6 @@
   color: var(--azul-medio);
 }
 
-/* Aviso con la próxima acción */
 .aviso {
   display: flex;
   align-items: center;
@@ -383,7 +361,6 @@
 .aviso-boton-terracota { background: var(--terracota); color: var(--blanco); }
 .aviso-boton-azul { background: var(--azul); color: var(--blanco); }
 
-/* Acciones al pie de la tarjeta */
 .acciones {
   display: flex;
   align-items: center;
@@ -402,7 +379,6 @@
   font-weight: 600;
 }
 
-/* ---- Barra de navegación de abajo ---- */
 .app-nav {
   display: flex;
   padding-bottom: 10px;
@@ -429,7 +405,6 @@
   border-radius: 9999px;
 }
 
-/* Los íconos blancos van al 80 %, como el texto */
 .nav-icono img {
   opacity: 0.8;
 }

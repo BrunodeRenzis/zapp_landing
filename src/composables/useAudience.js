@@ -1,14 +1,5 @@
 import { ref, readonly } from 'vue'
 
-/**
- * Público objetivo de la landing ("Para clientes" / "Para profesionales").
- *
- * Es un ref a nivel de módulo: todos los componentes comparten el mismo
- * estado y cada sección muestra su contenido según `audience` (ver
- * src/content.js). Se guarda en la URL (?para=profesionales) para poder
- * compartir el link directo a la versión para profesionales.
- */
-
 export const AUDIENCES = ['clientes', 'profesionales']
 
 const fromUrl = () => {

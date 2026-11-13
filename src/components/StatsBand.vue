@@ -21,7 +21,6 @@ import { STATS } from '../content'
   overflow: hidden;
 }
 
-/* Trama de la marca (hexágono del logo) muy suave, como en el diseño */
 .stats-band::before {
   content: '';
   position: absolute;

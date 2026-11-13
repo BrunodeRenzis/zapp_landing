@@ -25,8 +25,6 @@
 import AppIcon from './AppIcon.vue'
 import { useContent } from '../composables/useContent'
 
-// Nombre y foto van como texto e imagen recortada en círculo: antes eran una
-// sola imagen con fondo blanco que se veía como un recuadro sobre el crema.
 const { audience, content } = useContent('testimonial')
 </script>
 
