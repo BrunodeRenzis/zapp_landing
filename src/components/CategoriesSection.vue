@@ -9,7 +9,7 @@
       <ul class="categories-grid">
         <li v-for="cat in CATEGORIES" :key="cat.label" class="category-card">
           <span class="category-icon">
-            <AppIcon :name="cat.icon" :size="22" />
+            <AppIcon :name="cat.icon" color="azul" :size="22" />
           </span>
           <span class="category-label">{{ cat.label }}</span>
         </li>
@@ -67,7 +67,6 @@ const { audience, content } = useContent('categories')
   height: 40px;
   border-radius: 12px;
   background: rgba(55, 91, 139, 0.1);
-  color: var(--azul);
   flex-shrink: 0;
 }
 

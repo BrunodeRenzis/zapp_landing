@@ -48,7 +48,7 @@
               aria-hidden="true"
             >
               <span class="badge-icon" :class="`tone-${badge.tone}`">
-                <AppIcon :name="badge.icon" :size="18" />
+                <AppIcon :name="badge.icon" color="blanco" :size="18" />
               </span>
               <span class="badge-text">
                 <strong>{{ badge.title }}</strong>
@@ -80,6 +80,9 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   position: relative;
   width: 100%;
   overflow: hidden;
+  /* El logo (arriba y en el pie) lleva a #inicio: sin esto la página quedaba
+     corrida el alto de la barra de arriba, que tapaba el principio */
+  scroll-margin-top: var(--header-h);
   /* Manchas suaves de fondo tal cual Figma: azul arriba a la derecha y
      terracota abajo a la izquierda, al 12% (con los colores de la app) */
   background:
@@ -226,7 +229,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  color: var(--blanco);
   flex-shrink: 0;
 }
 

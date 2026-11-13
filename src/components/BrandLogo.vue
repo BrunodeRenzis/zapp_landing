@@ -1,5 +1,5 @@
 <template>
-  <img class="brand-logo" :src="claro ? logoClaro : logo" alt="" :style="{ height: `${size}px` }" />
+  <img class="brand-logo" :src="claro ? logoClaro : logo" alt="" :height="size" />
 </template>
 
 <script setup>

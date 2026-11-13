@@ -1,0 +1,456 @@
+/* ============================================================
+   Pantallas de la app que se ven dentro del celular del inicio
+   (PantallaCliente y PantallaProfesional). Copian el diseño de la
+   app a su tamaño real (390 × 844); PhoneMockup las achica.
+   Los colores son los de la paleta de style.css.
+   ============================================================ */
+
+.pantalla {
+  position: relative;
+  width: 390px;
+  height: 844px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--crema);
+  font-family: var(--font-text);
+  color: var(--dark);
+  /* La landing usa 1.6 para sus párrafos; adentro va el de la app */
+  line-height: normal;
+}
+
+.pantalla button {
+  font-family: inherit;
+}
+
+.sin-corte {
+  white-space: nowrap;
+}
+
+/* ---- Barra de arriba ---- */
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.app-header-logo {
+  width: 34px;
+  height: 39px;
+}
+
+.app-header-acciones {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.plan-chip {
+  padding: 2px 8px;
+  border-radius: 9999px;
+  background: rgba(255, 255, 255, 0.15);
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.boton-icono {
+  display: flex;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.avatar-header {
+  width: 32px;
+  height: 32px;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+/* ---- Contenido ---- */
+.app-contenido {
+  flex-grow: 1;
+  min-height: 0;
+  overflow: hidden;
+  padding: 16px;
+}
+
+/* Pestañas "En proceso / Finalizados" (cliente) */
+.pestanas {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  padding: 4px;
+  border: 1px solid rgba(81, 131, 148, 0.15);
+  border-radius: 9999px;
+  background: var(--blanco);
+}
+
+.pestana {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 7px 8px;
+  border: 0;
+  border-radius: 9999px;
+  background: transparent;
+  color: var(--azul-medio);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.pestana-activa {
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.pestana-contador {
+  min-width: 18px;
+  padding: 0 5px;
+  border-radius: 9999px;
+  background: rgba(81, 131, 148, 0.1);
+  font-size: 11px;
+}
+
+.pestana-activa .pestana-contador {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* Solicitudes directas (profesional) */
+.directas {
+  margin-bottom: 20px;
+}
+
+.directas-titulo {
+  margin-bottom: 8px;
+  padding: 0 4px;
+  font-family: var(--font-title);
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--terracota);
+}
+
+/* Filtros del inicio (profesional) */
+.filtros {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.filtro {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid rgba(81, 131, 148, 0.25);
+  border-radius: 9999px;
+  background: var(--blanco);
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.filtro-activo {
+  border-color: var(--azul);
+  background: var(--azul);
+  color: var(--blanco);
+}
+
+.boton-filtros {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-left: auto;
+  padding: 6px 14px;
+  border: 1px solid rgba(81, 131, 148, 0.25);
+  border-radius: 9999px;
+  background: var(--blanco);
+  color: var(--dark);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* ---- Tarjetas de trabajos ---- */
+.tarjetas {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 24px;
+  background: var(--blanco);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1);
+}
+
+.tarjeta-cabecera {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.rubro-icono {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 16px;
+  background: rgba(55, 91, 139, 0.1);
+}
+
+/* Bloque de texto que ocupa el espacio que sobra en una fila */
+.relleno {
+  flex-grow: 1;
+  min-width: 0;
+}
+
+.tarjeta-titulo {
+  font-family: var(--font-title);
+  font-size: 15px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--dark);
+}
+
+.tarjeta-detalle {
+  margin-top: 2px;
+  font-size: 12px;
+  color: var(--azul-medio);
+}
+
+/* Urgencia del trabajo, dentro del detalle */
+.urgencia {
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.urgencia-urgente { color: var(--terracota); }
+.urgencia-semana { color: #D97706; }
+.urgencia-sin-apuro { color: #16A34A; }
+
+/* Estado del trabajo, arriba a la derecha */
+.estado {
+  flex-shrink: 0;
+  padding: 4px 10px;
+  border-radius: 9999px;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.estado-amarillo { background: rgba(254, 189, 0, 0.3); color: var(--dark); }
+.estado-azul { background: rgba(55, 91, 139, 0.1); color: var(--azul); }
+.estado-terracota { background: rgba(216, 125, 74, 0.1); color: var(--terracota); }
+.estado-gris { background: rgba(81, 131, 148, 0.1); color: var(--azul-medio-dark); }
+
+/* Persona de la tarjeta (profesional o cliente) */
+.persona {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatar {
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 9999px;
+  object-fit: cover;
+}
+
+/* Sin foto: la inicial, como en la app */
+.avatar-inicial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(216, 125, 74, 0.15);
+  color: var(--terracota);
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.persona-nombre {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--dark);
+}
+
+.persona-detalle {
+  font-size: 12px;
+  color: var(--azul-medio);
+}
+
+/* Estrella de la calificación, del alto del texto */
+.estrella {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  vertical-align: -0.125em;
+}
+
+.monto {
+  flex-shrink: 0;
+  text-align: right;
+}
+
+.monto-valor {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--dark);
+}
+
+.garantia {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 11px;
+  color: var(--azul-medio);
+}
+
+/* Barra de pasos del trabajo */
+.progreso {
+  display: flex;
+  gap: 4px;
+}
+
+.progreso-paso {
+  flex: 1;
+  height: 4px;
+  border-radius: 9999px;
+  background: rgba(81, 131, 148, 0.15);
+}
+
+.progreso-paso-hecho {
+  background: var(--azul);
+}
+
+.progreso-texto {
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--azul-medio);
+}
+
+/* Aviso con la próxima acción */
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 16px;
+}
+
+.aviso-amarillo { background: rgba(254, 189, 0, 0.3); color: var(--dark); }
+.aviso-gris { background: rgba(81, 131, 148, 0.1); color: var(--azul-medio-dark); }
+.aviso-terracota { background: rgba(216, 125, 74, 0.1); color: var(--terracota); }
+.aviso-azul { background: rgba(55, 91, 139, 0.1); color: var(--azul); }
+
+.aviso-icono {
+  flex-shrink: 0;
+}
+
+.aviso-texto {
+  flex-grow: 1;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.aviso-boton {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  border-radius: 9999px;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.aviso-boton-amarillo { background: var(--amarillo); color: var(--dark); }
+.aviso-boton-terracota { background: var(--terracota); color: var(--blanco); }
+.aviso-boton-azul { background: var(--azul); color: var(--blanco); }
+
+/* Acciones al pie de la tarjeta */
+.acciones {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--azul-medio);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* ---- Barra de navegación de abajo ---- */
+.app-nav {
+  display: flex;
+  padding-bottom: 10px;
+  background: var(--azul);
+}
+
+.nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 60px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.nav-icono {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 28px;
+  border-radius: 9999px;
+}
+
+/* Los íconos blancos van al 80 %, como el texto */
+.nav-icono img {
+  opacity: 0.8;
+}
+
+.nav-texto {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.nav-item-activo {
+  color: var(--blanco);
+}
+
+.nav-item-activo .nav-icono {
+  background: var(--amarillo);
+}
+
+.nav-item-activo .nav-icono img {
+  opacity: 1;
+}
+
+.nav-item-activo .nav-texto {
+  font-weight: 700;
+}

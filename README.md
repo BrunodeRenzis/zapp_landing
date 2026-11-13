@@ -23,7 +23,7 @@ Van en un archivo `.env.local` (no se sube al repo) o en la configuración del h
 
 | Variable | Para qué |
 |---|---|
-| `VITE_APP_URL` | Dirección de la app (PWA). "Publicar trabajo", "Crear mi perfil", "Ingresar a la app" y el botón de iPhone llevan ahí. Sin ella, esos botones bajan a la zona de descarga de la landing. |
+| `VITE_APP_URL` | Dirección de la app (PWA). "Publicar trabajo" lleva al registro como cliente (y al terminar, a publicar el trabajo), "Crear mi perfil" al registro como profesional, "Ingresar a la app" al inicio de sesión y el botón de iPhone a la pantalla "Instalá la aplicación" de la app (`/install`). Sin ella, esos botones bajan a la zona de descarga de la landing. |
 | `VITE_SITE_URL` | Opcional. Dirección pública de la landing, para la vista previa al compartir el link (WhatsApp, redes). En Vercel no hace falta: se toma sola. |
 
 ## Dónde está cada cosa
@@ -31,10 +31,13 @@ Van en un archivo `.env.local` (no se sube al repo) o en la configuración del h
 - `src/content.js`: todos los textos de la página, para clientes y para profesionales (incluye los números y los rubros).
 - `src/config.js`: los links a la app y al APK.
 - `src/components/`: una sección por archivo (`NavBar`, `HeroSection`, `HowItWorksSection`…).
-  En `pantallas/` está la pantalla de la app que se ve dentro del celular del inicio.
+  En `pantallas/` están las pantallas de la app que se ven dentro del celular del inicio, con
+  sus estilos en `pantalla-app.css`.
 - `src/style.css`: colores, tipografías y estilos generales.
 - `src/assets/imgs/`: imágenes que usa el código, ordenadas por uso (`logo/`, `fondos/`, `personas/`: las fotos del testimonio y de la pantalla del celular).
   El ícono de la pestaña es `logo/logo-zapp.svg`.
+- `src/assets/imgs/iconos/`: los íconos, un archivo SVG por ícono y color (`plomeria-azul.svg`,
+  `chat-blanco.svg`…). Se usan con el componente `AppIcon` (`<AppIcon name="chat" color="blanco" />`).
 - `public/`: archivos que se publican con nombre fijo: la imagen para compartir (`og-image.png`, 1200 × 630) y el APK de Android.
 
 ## Clientes y profesionales

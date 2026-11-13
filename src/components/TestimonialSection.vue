@@ -3,7 +3,7 @@
     <Transition name="fade" mode="out-in">
       <figure :key="audience" class="container testimonial-inner">
         <div class="testimonial-stars" role="img" aria-label="5 de 5 estrellas">
-          <AppIcon v-for="n in 5" :key="n" name="star" :size="30" filled />
+          <AppIcon v-for="n in 5" :key="n" name="estrella-llena" color="amarillo" :size="30" />
         </div>
 
         <blockquote class="testimonial-quote">“{{ content.quote }}”</blockquote>
@@ -41,7 +41,6 @@ const { audience, content } = useContent('testimonial')
 .testimonial-stars {
   display: flex;
   gap: 6px;
-  color: var(--amarillo);
   margin-bottom: 1.5rem;
 }
 

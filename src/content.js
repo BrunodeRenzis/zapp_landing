@@ -14,13 +14,13 @@ const PantallaProfesional = markRaw(PantallaProfesionalVue)
 
 export const CONTENT = {
   clientes: {
-    header: { cta: 'Publicar trabajo', href: LINKS.registro },
+    header: { cta: 'Publicar trabajo', href: LINKS.publicar },
 
     hero: {
       chip: 'Marketplace de oficios',
       title: ['El profesional que necesitás,', 'a un toque', 'de distancia'],
       desc: 'Publicá tu trabajo gratis en Zapp y recibí presupuestos de profesionales verificados de tu zona. Compará, elegí y coordiná todo desde la app.',
-      primary: { label: 'Publicar un trabajo gratis', href: LINKS.registro },
+      primary: { label: 'Publicar un trabajo gratis', href: LINKS.publicar },
       secondary: { label: 'Ver cómo funciona', href: '#como-funciona' },
       stats: [
         { value: '+50.000', label: 'trabajos resueltos' },
@@ -30,8 +30,8 @@ export const CONTENT = {
       screen: PantallaCliente,
       screenAlt: 'Pantalla "En curso" de la app de Zapp con un trabajo de plomería en proceso',
       badges: [
-        { icon: 'shield', tone: 'azul', title: 'Pago protegido', text: 'Se libera al terminar' },
-        { icon: 'star', tone: 'terracota', title: '4.8 ★ promedio', text: 'Profesionales reales' },
+        { icon: 'escudo', tone: 'azul', title: 'Pago protegido', text: 'Se libera al terminar' },
+        { icon: 'estrella', tone: 'terracota', title: '4.8 ★ promedio', text: 'Profesionales reales' },
       ],
     },
 
@@ -53,10 +53,10 @@ export const CONTENT = {
       title: 'Contratá con tranquilidad',
       subtitle: 'Pensado para que sepas con quién tratás y tu plata esté siempre protegida.',
       items: [
-        { icon: 'shield', tone: 'azul', title: 'Pago en garantía', desc: 'Tu dinero queda retenido y se libera recién cuando confirmás que el trabajo está terminado.' },
-        { icon: 'badge-check', tone: 'terracota', title: 'Profesionales verificados', desc: 'Matrícula, identidad y reseñas reales de otros clientes. Sabés con quién tratás antes de contratar.' },
-        { icon: 'star', tone: 'azul', title: 'Calificaciones reales', desc: 'Solo califica quien contrató. Nada de reseñas infladas: el puntaje refleja trabajos hechos.' },
-        { icon: 'map-pin', tone: 'terracota', title: 'Profesionales de tu zona', desc: 'Encontrá quien está cerca y puede llegar rápido, incluso para urgencias.' },
+        { icon: 'escudo', tone: 'azul', title: 'Pago en garantía', desc: 'Tu dinero queda retenido y se libera recién cuando confirmás que el trabajo está terminado.' },
+        { icon: 'verificado', tone: 'terracota', title: 'Profesionales verificados', desc: 'Matrícula, identidad y reseñas reales de otros clientes. Sabés con quién tratás antes de contratar.' },
+        { icon: 'estrella', tone: 'azul', title: 'Calificaciones reales', desc: 'Solo califica quien contrató. Nada de reseñas infladas: el puntaje refleja trabajos hechos.' },
+        { icon: 'ubicacion', tone: 'terracota', title: 'Profesionales de tu zona', desc: 'Encontrá quien está cerca y puede llegar rápido, incluso para urgencias.' },
       ],
     },
 
@@ -70,18 +70,18 @@ export const CONTENT = {
     cta: {
       title: '¿Tenés un problema en casa?',
       text: 'Publicalo gratis y recibí presupuestos hoy mismo. Sin compromiso.',
-      button: { label: 'Publicar un trabajo', href: LINKS.registro },
+      button: { label: 'Publicar un trabajo', href: LINKS.publicar },
     },
   },
 
   profesionales: {
-    header: { cta: 'Crear mi perfil', href: LINKS.registro },
+    header: { cta: 'Crear mi perfil', href: LINKS.crearPerfil },
 
     hero: {
       chip: 'Para profesionales de oficios',
       title: ['Más trabajos en tu zona,', 'sin salir', 'a buscarlos'],
       desc: 'Recibí pedidos de clientes cerca tuyo, mandá presupuestos desde el celular y cobrá seguro cuando terminás. Empezar es gratis.',
-      primary: { label: 'Crear mi perfil gratis', href: LINKS.registro },
+      primary: { label: 'Crear mi perfil gratis', href: LINKS.crearPerfil },
       secondary: { label: 'Ver cómo funciona', href: '#como-funciona' },
       stats: [
         { value: 'Gratis', label: 'para empezar', palabra: true },
@@ -91,8 +91,8 @@ export const CONTENT = {
       screen: PantallaProfesional,
       screenAlt: 'Pantalla de inicio de la app de Zapp para profesionales con trabajos disponibles',
       badges: [
-        { icon: 'wallet', tone: 'azul', title: 'Cobro asegurado', text: 'El cliente paga antes' },
-        { icon: 'map-pin', tone: 'terracota', title: 'Pedidos cerca', text: 'Trabajos de tu zona' },
+        { icon: 'billetera', tone: 'azul', title: 'Cobro asegurado', text: 'El cliente paga antes' },
+        { icon: 'ubicacion', tone: 'terracota', title: 'Pedidos cerca', text: 'Trabajos de tu zona' },
       ],
     },
 
@@ -114,10 +114,10 @@ export const CONTENT = {
       title: 'Trabajá con respaldo',
       subtitle: 'Pensado para que te concentres en el trabajo y cobres siempre lo acordado.',
       items: [
-        { icon: 'wallet', tone: 'azul', title: 'Cobro asegurado', desc: 'El cliente paga antes de que empieces. El dinero queda en garantía y se libera al terminar el trabajo.' },
-        { icon: 'badge-check', tone: 'terracota', title: 'Perfil verificado', desc: 'Tu matrícula y tus acreditaciones a la vista. Los clientes te eligen con confianza.' },
-        { icon: 'star', tone: 'azul', title: 'Reseñas que suman', desc: 'Cada trabajo terminado suma calificaciones reales a tu perfil.' },
-        { icon: 'map-pin', tone: 'terracota', title: 'Pedidos cerca tuyo', desc: 'Recibís solicitudes de tu zona, para moverte menos y trabajar más.' },
+        { icon: 'billetera', tone: 'azul', title: 'Cobro asegurado', desc: 'El cliente paga antes de que empieces. El dinero queda en garantía y se libera al terminar el trabajo.' },
+        { icon: 'verificado', tone: 'terracota', title: 'Perfil verificado', desc: 'Tu matrícula y tus acreditaciones a la vista. Los clientes te eligen con confianza.' },
+        { icon: 'estrella', tone: 'azul', title: 'Reseñas que suman', desc: 'Cada trabajo terminado suma calificaciones reales a tu perfil.' },
+        { icon: 'ubicacion', tone: 'terracota', title: 'Pedidos cerca tuyo', desc: 'Recibís solicitudes de tu zona, para moverte menos y trabajar más.' },
       ],
     },
 
@@ -131,7 +131,7 @@ export const CONTENT = {
     cta: {
       title: '¿Querés sumar clientes?',
       text: 'Creá tu perfil gratis y empezá a recibir pedidos de tu zona.',
-      button: { label: 'Crear mi perfil', href: LINKS.registro },
+      button: { label: 'Crear mi perfil', href: LINKS.crearPerfil },
     },
   },
 }
