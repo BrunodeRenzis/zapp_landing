@@ -20,5 +20,8 @@ export default defineConfig(({ mode }) => {
         interval: 1000,
       },
     },
+    build: {
+      assetsInlineLimit: 0,
+    },
   }
 })
