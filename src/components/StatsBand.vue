@@ -21,12 +21,11 @@ import { STATS } from '../content'
   overflow: hidden;
 }
 
-/* Trama de la marca (hexágono del logo) muy suave, como en el diseño */
 .stats-band::before {
   content: '';
   position: absolute;
   inset: 0;
-  background-image: url('../assets/imgs/trama/hex.png');
+  background-image: url('../assets/imgs/fondos/hex.png');
   background-size: 32px 44px;
   opacity: 0.1;
   pointer-events: none;

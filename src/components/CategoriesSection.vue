@@ -9,7 +9,7 @@
       <ul class="categories-grid">
         <li v-for="cat in CATEGORIES" :key="cat.label" class="category-card">
           <span class="category-icon">
-            <AppIcon :name="cat.icon" :size="22" />
+            <AppIcon :name="cat.icon" color="azul" :size="22" />
           </span>
           <span class="category-label">{{ cat.label }}</span>
         </li>
@@ -23,13 +23,10 @@ import AppIcon from './AppIcon.vue'
 import { CATEGORIES } from '../content'
 import { useContent } from '../composables/useContent'
 
-// Íconos de línea iguales a los de la app (sin imágenes ni fondos)
 const { audience, content } = useContent('categories')
 </script>
 
 <style scoped>
-/* Sin espacio arriba (viene pegada a "Cómo funciona"); desde el menú, el
-   título chico queda a --aire-ancla de la barra */
 .categories {
   padding-top: 0;
   scroll-margin-top: calc(var(--header-h) + var(--aire-ancla));
@@ -40,8 +37,6 @@ const { audience, content } = useContent('categories')
   margin: 0 auto 3rem;
 }
 
-/* minmax(0, 1fr): una palabra larga ("Electricidad") no puede ensanchar la
-   columna más allá de la pantalla */
 .categories-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -67,7 +62,6 @@ const { audience, content } = useContent('categories')
   height: 40px;
   border-radius: 12px;
   background: rgba(55, 91, 139, 0.1);
-  color: var(--azul);
   flex-shrink: 0;
 }
 
@@ -83,7 +77,6 @@ const { audience, content } = useContent('categories')
   }
 }
 
-/* Celulares: tarjetas más compactas para que entren las dos columnas */
 @media (max-width: 420px) {
   .categories-grid {
     gap: 0.75rem;
@@ -102,7 +95,6 @@ const { audience, content } = useContent('categories')
   }
 }
 
-/* Celulares angostos: un rubro debajo del otro */
 @media (max-width: 370px) {
   .categories-grid {
     grid-template-columns: 1fr;

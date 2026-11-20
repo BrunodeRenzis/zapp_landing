@@ -1,7 +1,6 @@
 <template>
   <section id="cta" class="section cta">
     <div class="container">
-      <!-- Fondo tal cual el diseño de Figma: degradé azul con círculos (en vectores) -->
       <div class="cta-banner">
         <Transition name="fade" mode="out-in">
           <div :key="audience" class="cta-content">

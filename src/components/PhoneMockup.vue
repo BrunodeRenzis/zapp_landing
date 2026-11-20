@@ -1,7 +1,6 @@
 <template>
   <div class="phone" role="img" :aria-label="alt">
     <span class="phone-notch" aria-hidden="true"></span>
-    <!-- Pantalla real de la app en HTML, achicada al tamaño del celular -->
     <div class="phone-screen" aria-hidden="true" inert>
       <div class="phone-scale">
         <component :is="screen" />
@@ -18,10 +17,9 @@ defineProps({
 </script>
 
 <style scoped>
-/* La pantalla de la app mide 390 × 844 y se muestra a 280 de ancho */
 .phone {
   --ancho-pantalla: 280px;
-  --escala: 0.718;  /* 280 / 390 */
+  --escala: 0.718;
   position: relative;
   width: calc(var(--ancho-pantalla) + 20px);
   padding: 10px;
@@ -34,6 +32,7 @@ defineProps({
 
 .phone-screen {
   width: var(--ancho-pantalla);
+  text-align: left;
   height: calc(844px * var(--escala));
   overflow: hidden;
   border-radius: 36px;

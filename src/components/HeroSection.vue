@@ -1,9 +1,7 @@
 <template>
   <section id="inicio" class="hero">
     <div class="container hero-inner">
-      <!-- Columna texto -->
       <div class="hero-text">
-        <!-- En celular el selector no entra en la barra: va acá arriba -->
         <AudienceToggle variant="light" class="hero-toggle" />
 
         <Transition name="fade" mode="out-in">
@@ -35,7 +33,6 @@
         </Transition>
       </div>
 
-      <!-- Columna celular -->
       <div class="hero-visual">
         <Transition name="fade" mode="out-in">
           <div :key="audience" class="hero-phone-wrap">
@@ -48,7 +45,7 @@
               aria-hidden="true"
             >
               <span class="badge-icon" :class="`tone-${badge.tone}`">
-                <AppIcon :name="badge.icon" :size="18" />
+                <AppIcon :name="badge.icon" color="blanco" :size="18" />
               </span>
               <span class="badge-text">
                 <strong>{{ badge.title }}</strong>
@@ -80,8 +77,7 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   position: relative;
   width: 100%;
   overflow: hidden;
-  /* Manchas suaves de fondo tal cual Figma: azul arriba a la derecha y
-     terracota abajo a la izquierda, al 12% (con los colores de la app) */
+  scroll-margin-top: var(--header-h);
   background:
     radial-gradient(circle 270px at calc(100% - 100px) 130px, rgba(55, 91, 139, 0.12), rgba(55, 91, 139, 0)),
     radial-gradient(circle 200px at 50px 83%, rgba(216, 125, 74, 0.12), rgba(216, 125, 74, 0)),
@@ -97,7 +93,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   padding-bottom: 72px;
 }
 
-/* ---- Texto ---- */
 .hero-text {
   max-width: 580px;
 }
@@ -106,7 +101,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   display: none;
 }
 
-/* Colores del cartel tal cual el diseño de Figma */
 .hero-chip {
   display: inline-block;
   background: #F6E7D9;
@@ -136,7 +130,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   margin-bottom: 1.75rem;
 }
 
-/* ---- Acciones ---- */
 .hero-actions {
   display: flex;
   flex-wrap: wrap;
@@ -148,7 +141,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   margin-bottom: 2.25rem;
 }
 
-/* ---- Números chicos ---- */
 .hero-stats {
   --tam-dato: 1.75rem;
   display: flex;
@@ -169,7 +161,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   color: var(--azul);
 }
 
-/* Una palabra pesa más que un número al mismo tamaño */
 .hero-stats strong.stat-palabra {
   font-size: calc(var(--tam-dato) * 0.8);
 }
@@ -178,7 +169,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   font-size: 0.875rem;
 }
 
-/* ---- Celular ---- */
 .hero-visual {
   display: flex;
   justify-content: flex-start;
@@ -189,7 +179,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   position: relative;
 }
 
-/* Carteles flotantes: casi todo afuera del celular para no tapar la pantalla */
 .hero-badge {
   position: absolute;
   display: flex;
@@ -203,7 +192,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   animation: flotar 6s ease-in-out infinite;
 }
 
-/* --solape = cuánto entra el cartel sobre el celular (menos espacio, más solape) */
 .hero-phone-wrap {
   --solape: 16px;
 }
@@ -226,7 +214,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   width: 32px;
   height: 32px;
   border-radius: 10px;
-  color: var(--blanco);
   flex-shrink: 0;
 }
 
@@ -253,11 +240,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
   50% { transform: translateY(-8px); }
 }
 
-/* ============================================================
-   Responsive
-   ============================================================ */
-/* En pantallas anchas sobra lugar a la derecha: el celular va centrado en su
-   columna para alejarlo del título */
 @media (min-width: 1400px) {
   .hero-visual {
     justify-content: center;
@@ -323,7 +305,6 @@ const externalAttrs = (href) => (isExternal(href) ? { target: '_blank', rel: 'no
     --tam-dato: 1.45rem;
     gap: 1rem 1.25rem;
   }
-  /* En celulares no hay lugar a los costados: sin carteles, la pantalla se ve entera */
   .hero-badge {
     display: none;
   }

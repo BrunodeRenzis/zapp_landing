@@ -29,7 +29,6 @@ const { audience, content } = useContent('how')
 </script>
 
 <style scoped>
-/* Desde el menú: el título chico queda a --aire-ancla de la barra */
 .how {
   scroll-margin-top: calc(var(--header-h) + var(--aire-ancla) - var(--pad));
 }
